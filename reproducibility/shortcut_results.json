@@ -1,0 +1,88 @@
+{
+  "description": "Frozen deterministic negative control. These are rule outputs, not language-model generations.",
+  "archived_pilot": {
+    "totals": {
+      "full_world_correct": 64,
+      "full_worlds": 64,
+      "false_abstentions": 0,
+      "ablations_recognized": 32,
+      "items": 32,
+      "paired_correct": 32,
+      "strict_triplets": 32
+    },
+    "by_family": {
+      "direct": {
+        "full_world_correct": 16,
+        "full_worlds": 16,
+        "paired_correct": 8,
+        "strict_triplets": 8,
+        "items": 8
+      },
+      "two-hop": {
+        "full_world_correct": 16,
+        "full_worlds": 16,
+        "paired_correct": 8,
+        "strict_triplets": 8,
+        "items": 8
+      },
+      "comparison": {
+        "full_world_correct": 16,
+        "full_worlds": 16,
+        "paired_correct": 8,
+        "strict_triplets": 8,
+        "items": 8
+      },
+      "conditional": {
+        "full_world_correct": 16,
+        "full_worlds": 16,
+        "paired_correct": 8,
+        "strict_triplets": 8,
+        "items": 8
+      }
+    }
+  },
+  "counterbalanced": {
+    "totals": {
+      "full_world_correct": 32,
+      "full_worlds": 64,
+      "false_abstentions": 0,
+      "ablations_recognized": 0,
+      "foil_answer_correct": 11,
+      "foil_worlds": 32,
+      "items": 32,
+      "paired_correct": 5,
+      "strict_triplets": 0,
+      "strict_four_conditions": 0
+    },
+    "by_family": {
+      "direct": {
+        "full_world_correct": 8,
+        "full_worlds": 16,
+        "paired_correct": 0,
+        "strict_triplets": 0,
+        "items": 8
+      },
+      "two-hop": {
+        "full_world_correct": 8,
+        "full_worlds": 16,
+        "paired_correct": 4,
+        "strict_triplets": 0,
+        "items": 8
+      },
+      "comparison": {
+        "full_world_correct": 8,
+        "full_worlds": 16,
+        "paired_correct": 0,
+        "strict_triplets": 0,
+        "items": 8
+      },
+      "conditional": {
+        "full_world_correct": 8,
+        "full_worlds": 16,
+        "paired_correct": 1,
+        "strict_triplets": 0,
+        "items": 8
+      }
+    }
+  }
+}

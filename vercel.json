@@ -1,0 +1,16 @@
+{
+  "framework": null,
+  "installCommand": "true",
+  "buildCommand": "mkdir -p public && cp main.pdf main_pt_br.pdf public/",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/main.pdf"
+    },
+    {
+      "source": "/pt",
+      "destination": "/main_pt_br.pdf"
+    }
+  ]
+}

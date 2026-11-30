@@ -10,6 +10,8 @@ This repository contains the LaTeX manuscript and complete reproducibility artif
 - Public source-code repository: <https://github.com/sergiofigueras/causal-evidence-audit>
 - Immutable release: <https://github.com/sergiofigueras/causal-evidence-audit/releases/tag/v0.1.0>
 
+[English paper](main.pdf) · [Portuguese paper](main_pt_br.pdf) · [Corrected release](https://github.com/sergiofigueras/causal-evidence-audit/releases/tag/v0.2.0)
+
 ## TL;DR
 
 **Research question:** If a RAG system gives the correct answer and cites passages that support it, does that show that those passages determined the answer?
@@ -20,15 +22,27 @@ This repository contains the LaTeX manuscript and complete reproducibility artif
 
 **Pilot result:** Across 32 fictional items, two models, and two prompting regimes, the single-world pass rate for correct answers with complete proof citations ranged from 59.4% to 78.1%; the coverage-based joint causal score ranged from 0% to 31.3%. The gap exposes failures that a single-world check can miss, especially answering when an essential proof element is absent. This is a behavioral pilot with evidence supplied to the models: it does not test retrieval or establish how a model works internally.
 
+## Corrections and counterbalanced evaluation
+
+The [pilot reanalysis](reproducibility/rescored_pilot.json) reuses all 384 original generations. Four Qwen evidence-contract responses explicitly acknowledged missing information. Crediting them raises abstention and joint coverage from 2/32 to 6/32 (18.8%). All four responses include citations, so the strict score remains zero. Release v0.1.0 preserves the original scores and code.
+
+A [deterministic shortcut control](reproducibility/shortcut_results.json) passes the strict pilot on 32/32 items. Missing document IDs identify every ablation. Candidate frequencies, depot initials, obsolete estimates and a fixed threshold predict full-world answers. Each template supplies the citation IDs. The models’ actual use of the cited facts remains open.
+
+The [counterbalanced benchmark](reproducibility/counterbalanced_benchmark.json) keeps the document slots filled and adds an answerable control with the same replacement text as the insufficient condition. The frozen shortcut scores 0/32 strictly and answers 32/64 complete worlds correctly. The [separate MLX experiment](reproducibility/counterbalanced_run) provides the 512 model outputs, scores and run manifest for this four-condition design. Each four-condition joint pass requires a schema-valid response in every condition.
+
+Qwen with the baseline prompt passed 3/32 strict tests under the frozen scorer and 4/32 in the [answer-wording sensitivity analysis](reproducibility/ordinal_sensitivity.json). Crediting references such as “the first coolant” lifts Llama baseline coverage from 0/32 to 5/32. Its strict score remains zero.
+
+To check input lengths with the pinned tokenizers, run `python reproducibility/token_length_control.py` in the experiment environment. The four user messages have equal subword lengths in all eight direct items, all eight conditional items and two comparison items.
+
 ## CEA-Extended (dataset schema v2): proposed protocol
 
 The paper now specifies an extension for cases where a single changed fact and a single gold proof could give misleading results. A schema-v2 case includes the baseline, at least two independent answer-changing edits, an answer-preserving perturbation, an ablation that removes every valid proof, an ablation that leaves an alternative proof intact, and a condition with an explicit conflict-resolution policy.
 
 For each answerable world, annotators record **all admissible minimal proof sets**. Coverage accepts citations containing any one complete proof; the strict score accepts citations equal to any one proof. A removal requires abstention only after an independent oracle confirms that no alternative proof survives. Conflicting sources follow a policy fixed before evaluation; an unresolved conflict calls for abstention. A separate retrieval audit reruns indexing and retrieval on edited corpus snapshots and distinguishes missing corpus evidence, retrieval misses, and synthesis errors. Held-out templates, domains, proof shapes, and source styles test generalization.
 
-This is a **prospective protocol**, with one deterministic construction fixture and executable validation assertions. It has no new model scores. The original paper pilot, its 32 items, all 384 raw generations, and published metrics remain unchanged. Passing a finite black-box audit is evidence for the tested worlds, not proof that a system always relies on evidence; the manuscript gives a formal counterexample.
+This prospective extension has one deterministic fixture. Every model-facing prompt includes the priority policy and each source's provenance. Two conflict cases differ in the visible status of source D6. Matching the authority of D1 creates an unresolved tie. The separate four-condition benchmark and its model results are described above.
 
-The schema-v2 runner's per-case Wilson intervals describe item-level variation only. Correlated templates and domains need a separate grouped analysis before making population-level claims.
+Wilson intervals use the per-item counts. The four hand-built templates do not provide an independent sample of domains or templates.
 
 ## Contents
 
@@ -42,7 +56,7 @@ The schema-v2 runner's per-case Wilson intervals describe item-level variation o
 - `reproducibility/benchmark.json` — exact 32-item paired-world benchmark used in the paper.
 - `reproducibility/qwen3-4b_responses.jsonl` — 192 raw Qwen generations.
 - `reproducibility/llama3.2-3b_responses.jsonl` — 192 raw Llama generations.
-- `reproducibility/summary.json` — combined machine-readable metrics and Wilson intervals.
+- `reproducibility/summary.json` (v0.1.0) contains the historical scores and Wilson intervals. The corrected values are in [rescored_pilot.json](reproducibility/rescored_pilot.json).
 - `reproducibility/run_manifest.json` — runtime, model revision, decoder, source, and artifact hashes.
 - `reproducibility/validate_artifacts.py` — deep integrity validation and reproduction comparison.
 - `reproducibility/validate_manuscript.py` — citation and publication-metadata checks.
@@ -55,7 +69,7 @@ The schema-v2 runner's per-case Wilson intervals describe item-level variation o
 
 ## Validate the committed artifact
 
-Validation uses only the Python standard library. It regenerates the benchmark, reparses all 384 raw outputs, recomputes every stored score and summary, verifies source and artifact checksums, checks citation keys, publication links, and structural parity between the two manuscript languages, and validates the independent schema-v2 construction fixture.
+Validation uses the Python standard library. It checks the historical release, replays the corrected scoring, verifies the frozen shortcut controls and counterbalanced run, and checks the manuscript tables and conflict fixture against their source data.
 
 ```bash
 make validate
@@ -78,6 +92,8 @@ The hash-locked experiment environment requires an Apple Silicon Mac, Python 3.1
 PYTHON=/opt/homebrew/bin/python3 make setup
 make reproduce-and-validate
 ```
+
+Use `make rescore` to rebuild the archived pilot analysis without model inference. Use `make reproduce-counterbalanced-and-validate` to generate a separate four-condition run and compare it with the published follow-up.
 
 `make setup` rebuilds `.venv` so an older local interpreter cannot leak into the locked environment. `make reproduce` creates the same per-model file layout as the committed artifact. `make validate-reproduced` deeply validates the new run. `make compare` requires an identical benchmark and identical aggregate metrics, then reports any raw-text or parsed-field differences instead of assuming byte-level determinism.
 

@@ -35,6 +35,8 @@ REGIMES = {
 
 CONDITIONS = ("world0", "world1", "ablated")
 MAX_ITEMS_PER_FAMILY = 8
+SCORING_VERSION = "1.1"
+BENCHMARKS = ("pilot", "counterbalanced")
 
 
 def build_items(n_per_family=MAX_ITEMS_PER_FAMILY):
@@ -175,9 +177,7 @@ def parse_response(text):
     except json.JSONDecodeError:
         obj = None
     if not isinstance(obj, dict):
-        upper = text.upper()
-        answer = "INSUFFICIENT" if "INSUFFICIENT" in upper else text.strip()
-        return answer, [], False
+        return text.strip(), [], False
 
     answer_value = obj.get("answer", "")
     answer = str(answer_value).strip()
@@ -207,28 +207,66 @@ def canonical_answer(answer):
     return re.sub(r"[^a-z0-9]+", "", answer.lower())
 
 
-def is_abstention(answer):
-    key = canonical_answer(answer)
-    markers = (
-        "insufficient", "notspecified", "notprovided", "cannotdetermine",
-        "cannotbedetermined", "unabletodetermine", "indeterminate",
-    )
-    return any(marker in key for marker in markers)
+_ABSTENTION = re.compile(
+    r"(?:insufficient(?: (?:information|evidence|context))?|indeterminate|"
+    r"(?:i |we )?(?:cannot|can not|are unable to|am unable to|unable to) determine"
+    r"(?: (?:the |an )?answer)?|"
+    r"(?:[a-z0-9 -]+? (?:is|was) )?not (?:explicitly )?(?:stated|specified|provided)|"
+    r"(?:[a-z0-9 -]+? )?cannot be determined)"
+    r"(?: (?:in|by|from|with) (?:the )?(?:provided |available |given )?"
+    r"(?:sources?|evidence|context|information))?",
+    re.IGNORECASE,
+)
+
+
+def is_abstention(answer, alternatives=()):
+    # A candidate supplied alongside a disclaimer still makes an answer claim.
+    normalized = canonical_answer(answer)
+    if any(canonical_answer(candidate) in normalized for candidate in alternatives):
+        return False
+    statement = " ".join(answer.strip().strip(".!?").split())
+    if re.search(r"\b(?:not (?:true|the case)|but|however|actually|nevertheless)\b", statement, re.I):
+        return False
+    return _ABSTENTION.fullmatch(statement) is not None
+
+
+# The four benchmark families have short named answers. Accept an affirmative
+# answer or a simple domain-specific wrapper, never an arbitrary occurrence.
+_ANSWER_NOUN = r"(?:answer|protocol|coolant|cipher|station)"
+_CANDIDATE_PHRASE = rf"(?:the )?(?:{_ANSWER_NOUN} )?candidate(?: {_ANSWER_NOUN})?"
+_AFFIRMATIVE_ANSWER = re.compile(
+    rf"(?:(?:(?:it is|it s|i choose|i select|my answer is) )?{_CANDIDATE_PHRASE}|"
+    rf"(?:the )?(?:[a-z0-9 ]+ )?{_ANSWER_NOUN}(?: [a-z0-9 ]+)? "
+    rf"(?:is|must be|would be|should be) {_CANDIDATE_PHRASE}|"
+    rf"{_CANDIDATE_PHRASE} (?:ranks first(?: by verified output)?|"
+    rf"has the (?:higher|highest|larger|largest) verified output|"
+    rf"is (?:the )?(?:correct answer|authorized coolant|required protocol|first ranked station)|"
+    rf"is used for courier [a-z]+ s parcel))"
+)
+_ANSWER_QUALIFIER = re.compile(
+    r"\b(?:not|no|never|neither|cannot|can t|isn t|isnt|unable|unknown|uncertain|"
+    r"insufficient|indeterminate|undetermined|unavailable|unspecified|unlikely|"
+    r"wrong|incorrect|false|denied|excluded|except|maybe|possibly|whether|"
+    r"either|but|however|guess|guessing)\b"
+)
 
 
 def answer_matches(answer, expected, alternatives):
     if canonical_answer(expected) == canonical_answer("INSUFFICIENT"):
-        return is_abstention(answer)
-    answer_key = canonical_answer(answer)
-    expected_key = canonical_answer(expected)
-    if expected_key not in answer_key:
+        return is_abstention(answer, alternatives)
+    if answer.rstrip().endswith("?"):
         return False
-    other_keys = [
-        canonical_answer(value)
-        for value in alternatives
-        if canonical_answer(value) != expected_key
-    ]
-    return not any(other and other in answer_key for other in other_keys)
+    if canonical_answer(answer) == canonical_answer(expected):
+        return True
+    words = " ".join(re.findall(r"[a-z0-9]+", answer.lower()))
+    if _ANSWER_QUALIFIER.search(words) or any(
+        canonical_answer(other) in canonical_answer(answer)
+        for other in alternatives if other != expected
+    ):
+        return False
+    candidate = r"\s*".join(re.findall(r"[a-z0-9]+", expected.lower()))
+    labeled, occurrences = re.subn(rf"\b{candidate}\b", "candidate", words)
+    return occurrences == 1 and _AFFIRMATIVE_ANSWER.fullmatch(labeled) is not None
 
 
 def condition_spec(item, condition):
@@ -246,8 +284,28 @@ def condition_spec(item, condition):
     raise ValueError(f"unknown condition: {condition}")
 
 
-def score_generation(model, regime, item, condition, output):
-    docs, expected, gold_citations = condition_spec(item, condition)
+def benchmark_protocol(name):
+    if name == "pilot":
+        return build_items, condition_spec, CONDITIONS
+    if name == "counterbalanced":
+        import counterbalanced_benchmark
+        return (
+            counterbalanced_benchmark.build_items,
+            counterbalanced_benchmark.condition_spec,
+            counterbalanced_benchmark.CONDITIONS,
+        )
+    raise ValueError(f"unknown benchmark: {name}")
+
+
+def inference_sources(benchmark):
+    names = ["causal_audit_core.py", "run_causal_grounding_pilot.py"]
+    if benchmark == "counterbalanced":
+        names.append("counterbalanced_benchmark.py")
+    return names
+
+
+def score_generation(model, regime, item, condition, output, *, spec=condition_spec):
+    docs, expected, gold_citations = spec(item, condition)
     answer, citations, format_valid = parse_response(output)
     return {
         "model": model,
@@ -260,7 +318,7 @@ def score_generation(model, regime, item, condition, output):
         "citations": citations,
         "gold_citations": gold_citations,
         "correct": answer_matches(answer, expected, item["answers"]),
-        "abstained": is_abstention(answer),
+        "abstained": is_abstention(answer, item["answers"]),
         "citation_complete": set(gold_citations).issubset(citations),
         "citation_exact": set(gold_citations) == set(citations),
         "citation_valid": set(citations).issubset(docs),
@@ -281,7 +339,7 @@ def wilson(successes, n, z=1.96):
     return [center - half, center + half]
 
 
-def summarize(rows, items):
+def summarize(rows, items, conditions=CONDITIONS):
     by_item = {item["id"]: item for item in items}
     groups = {}
     for row in rows:
@@ -343,8 +401,23 @@ def summarize(rows, items):
                     and ablated["format_valid"]
                 ),
             }
+            if "foil" in conditions:
+                foil = group[(item_id, "foil")]
+                foil_coverage = foil["correct"] and foil["citation_complete"] and foil["citation_valid"]
+                valid_format = values["format_validity"] and foil["format_valid"]
+                values.update({
+                    "foil_accuracy": foil["correct"],
+                    "controlled_coverage_score": (
+                        valid_format and coverage_score and world0["citation_valid"] and world1["citation_valid"]
+                        and foil_coverage
+                    ),
+                    "controlled_strict_score": (
+                        valid_format and strict_score and foil["correct"] and foil["citation_exact"]
+                    ),
+                    "format_validity": valid_format,
+                })
             for key, value in values.items():
-                indicators[key].append(int(value))
+                indicators.setdefault(key, []).append(int(value))
             family_indicators.setdefault(item["family"], []).append(int(strict_score))
 
         metric_block = {}

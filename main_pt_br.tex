@@ -42,7 +42,7 @@
 \maketitle
 
 \begin{abstract}
-Modelos de linguagem com recuperação de informação e agentes de pesquisa aprofundada costumam ser avaliados pela correção das respostas e pelo apoio que os trechos citados oferecem às afirmações geradas. Essas observações estabelecem a compatibilidade entre uma resposta e suas citações, mas não demonstram que as evidências citadas determinaram a resposta. Um sistema pode responder com base na memória paramétrica, em um atalho posicional ou em um rascunho anterior e acrescentar depois uma citação que implique a resposta. Apresentamos a \emph{Auditoria Causal da Evidência} (\method; nome original: \emph{Causal Evidence Audit}), um protocolo de avaliação de caixa-preta que complementa a implicação pelas citações com três testes controlados: mudança correta da resposta entre mundos pareados quando um fato decisivo muda, abstenção quando uma evidência indispensável é removida e cobertura das citações da cadeia de prova. Demonstramos construtivamente que a fundamentação causal não é identificável por nenhuma pontuação observacional de citações em um único mundo. Em seguida, instanciamos o protocolo em \dataset, um estudo piloto transparente com 32 itens de entidades fictícias, abrangendo consulta direta, composição em dois passos, comparação numérica e raciocínio condicional. Dois modelos de pesos abertos executados localmente, cada um testado com instruções comuns e com um contrato de evidências, produziram 384 gerações com decodificação gulosa. As taxas de aprovação observacional em um único mundo variaram de 59,4\% a 78,1\%, enquanto a pontuação causal conjunta baseada em cobertura variou de 0\% a 31,3\%; a pontuação estrita, que também rejeita citações excedentes, variou de 0\% a 31,3\%. Instruções mais fortes de fundamentação às vezes elevaram a pontuação observacional e reduziram a pontuação causal estrita. Especificamos ainda o \emph{CEA-Extended} (esquema de dados v2): múltiplas edições decisivas, perturbações que preservam a resposta, conjuntos alternativos de prova, ablações da suficiência das evidências e conflitos regidos por políticas, com uma auditoria separada da etapa de recuperação. Essas extensões são propostas e não apresentam novos resultados de modelos neste artigo. Uma auditoria finita de caixa-preta não pode certificar dependência universal das evidências. O estudo piloto mostra que o êxito em citações frequentemente divulgado pode ocultar suposições sem apoio e atribuições feitas após a resposta, e motiva o uso de intervenções pareadas nas evidências como uma camada de avaliação para RAG e agentes de pesquisa em contextos de alto risco.
+Uma citação pode sustentar uma resposta mesmo quando o sistema a produz a partir de outra fonte. Apresentamos a \emph{Auditoria Causal da Evidência} (\method), um teste de caixa-preta que verifica mudanças de resposta, abstenção diante de evidências insuficientes e citação de uma prova completa. No piloto original \dataset{}, dois modelos e duas instruções produziram 384 respostas a 32 perguntas fictícias em três condições. Após a correção de quatro abstenções classificadas incorretamente, a aprovação por resposta correta com citações completas em um único mundo variou de 59,4\% a 78,1\%. A aprovação conjunta variou de 0\% a 31,3\% tanto pelo critério de cobertura quanto pelo de citações exatas. Um controle determinístico também passou nos 32 itens pelo critério estrito usando frequência de palavras, identificadores de fontes e atalhos específicos de cada família. A pontuação original descreve as respostas e citações observadas, mas não identifica o uso das provas pretendidas. Em um estudo contrabalançado com quatro condições e um controle que preserva a resposta, 512 novas saídas dos modelos produziram taxas de aprovação conjunta estrita de 0,0\% a 9,4\%. Separadamente, o \emph{CEA-Extended} especifica provas alternativas, múltiplas edições, autoridade explícita das fontes e uma auditoria da etapa de recuperação.
 \end{abstract}
 
 \section{Introdução}
@@ -80,7 +80,7 @@ O ContextCite atribui uma afirmação gerada a partes do contexto usando um mode
 
 Métodos contrafactuais também foram usados para estimar riscos em RAG e incentivar a abstenção \citep{chen2024risk}. O SURE-RAG trata a suficiência das evidências como uma propriedade do conjunto e avalia um verificador seletivo com trocas contrafactuais e controles sem oráculo \citep{qiu2026surerag}. O RAGuard usa decodificação com remoção de um elemento por vez como uma camada de defesa contra adulteração \citep{kumar2026raguard}. Estudos sobre viés de atribuição intervêm nos metadados de autoria das fontes e mostram que a atribuição muda em resposta a pistas nominalmente irrelevantes \citep{abolghasemi2024bias}. Deceptive Grounding isola falhas de atribuição de entidades que permanecem invisíveis às verificações convencionais de fidelidade e citações \citep{caruzzo2026deceptive}. Esses trabalhos mostram que remoção contrafactual, verificação de suficiência, abstenção e falhas de atribuição não são, isoladamente, novidades. Até onde sabemos, protocolos anteriores não reúnem em uma única condição de aprovação por item o comportamento correto em dois mundos de respostas distintos por uma alteração mínima, a abstenção após remover um elemento indispensável da prova e as citações da cadeia de prova de referência. O \method{} visa esse contrato comportamental conjunto.
 
-A avaliação contrafactual tem uma história mais longa na atualização de conhecimento. O MQuAKE pergunta se fatos editados se propagam até consequências de múltiplos passos \citep{zhong2023mquake}; o ReCoE amplia a edição contrafactual para vários esquemas de raciocínio \citep{hua2024recoe}. Esses benchmarks avaliam mudanças no conhecimento do modelo. O \method{}, por sua vez, intervém nas evidências fornecidas durante a inferência e não modifica os pesos do modelo.
+O MQuAKE testa se fatos editados se propagam para consequências em múltiplos passos \citep{zhong2023mquake}. Seu método MeLLo recupera edições de uma memória externa no momento da inferência. O ReCoE avalia diversos esquemas de raciocínio e inclui o acréscimo de informação à entrada ao lado de métodos de edição de pesos \citep{hua2024recoe}. O diferencial enfatizado pelo \method{} é o critério conjunto de resposta, abstenção e citação da prova.
 
 \subsection{Agentes de pesquisa e integração de evidências}
 
@@ -113,7 +113,7 @@ Nenhum avaliador que observe apenas $(q,E_0,\hat y,C)$ em um mundo de evidência
 \end{proposition}
 
 \begin{proof}
-Fixe um mundo observado $E_0$ com resposta de referência $y_0$ e um conjunto de citações $C_0$ que implica essa resposta. Construa um sistema responsivo $A_R$ que calcula $y^*(q,E)$ e cita seu conjunto de prova. Construa um sistema a posteriori $A_P$ que retorna a resposta memorizada $y_0$ e anexa $C_0$ sempre que for avaliado em $E_0$. Os dois sistemas produzem a mesma tupla observada em $E_0$; portanto, qualquer avaliador restrito a essa tupla lhes atribui a mesma pontuação. Escolha agora uma intervenção válida $T$ tal que $y^*(q,T(E_0))=y_1\neq y_0$. Por construção, $A_R$ retorna $y_1$, enquanto $A_P$ pode continuar retornando $y_0$. Sua dependência da evidência difere, embora a observação no único mundo seja idêntica. Portanto, essa observação, isoladamente, não permite identificar a dependência.
+Fixe um mundo observado $E_0$ com resposta de referência $y_0$. Seja $C_0$ a prova mínima escolhida nesse mundo por um sistema responsivo $A_R$ que calcula $y^*(q,E)$ e cita uma prova mínima em cada entrada com resposta determinada. Defina $A_P$ de modo que retorne a resposta constante $y_0$ e cite $C_0$ em $E_0$. Ambos produzem a mesma tupla em $E_0$. Escolha uma edição válida $T$ tal que $y^*(q,T(E_0))=y_1\neq y_0$. Então $A_R$ retorna $y_1$ e $A_P$ retorna $y_0$. Um avaliador restrito à tupla original não consegue distingui-los.
 \end{proof}
 
 A proposição não afirma que métricas observacionais sejam inúteis. Ela afirma que essas métricas identificam outra propriedade. A implicação protege o leitor contra afirmações sem apoio no resultado apresentado; a intervenção testa se o comportamento do sistema é regido pelas evidências. Um sistema confiável que usa evidências precisa de ambas.
@@ -226,7 +226,7 @@ Para agentes que acessam a Web aberta, o controle exato é difícil. Uma alterna
 \section{CEA-Extended (esquema v2)}
 \label{sec:extended}
 
-As definições anteriores e todos os números do estudo piloto pertencem ao protocolo CEA original de três condições, preservado como \emph{paper-v0.1}. Esta seção especifica o \emph{CEA-Extended} (esquema de dados v2) como protocolo prospectivo. Seus exemplos determinísticos de construção testam a especificação, não modelos de linguagem. Nenhum item do CEval-32, geração arquivada ou agregado publicado do estudo piloto é reavaliado aqui.
+A versão v0.1.0 preserva o protocolo original de três condições. Este manuscrito apresenta a pontuação corrigida de suas respostas arquivadas e examina separadamente um estudo complementar contrabalanceado. O \emph{CEA-Extended} (esquema de dados v2) é um terceiro protocolo, prospectivo. Seu exemplo determinístico testa a especificação. Nenhum dos dois conjuntos empíricos implementa integralmente o esquema v2.
 
 \subsection{Suficiência das evidências e provas alternativas}
 
@@ -266,7 +266,7 @@ admissíveis:
     \item \textbf{Múltiplas edições decisivas:} crie ao menos duas edições coerentes, concebidas de forma independente, $T_1,\ldots,T_K$ ($K\geq2$), cada uma com $y^*_{\pi}(q,T_k(E^{(0)}))\neq y^*_{\pi}(q,E^{(0)})$. Registre as proposições alteradas e controle pistas ligadas aos tokens da resposta e à posição. As respostas alternativas das edições não precisam ser todas diferentes entre si.
     \item \textbf{Perturbações que preservam a resposta:} varie a ordem dos documentos, metadados irrelevantes, a redação de distratores ou fatos não decisivos por meio de $P_j$, verificando $y^*_{\pi}(q,P_j(E^{(0)}))=y^*_{\pi}(q,E^{(0)})$. Exigem-se correção e uma prova admissível; identificadores de citações idênticos não são necessários se mais de uma prova continuar válida.
     \item \textbf{Duas classes de ablação:} uma remoção de \emph{necessidade} $R_\bot$ deve eliminar todas as provas admissíveis e tornar a resposta indeterminada; a saída correta é $\botans$. Uma remoção de \emph{redundância} $R_+$ elimina um caminho de prova, mas mantém outro caminho completo; a saída correta continua sendo a resposta, acompanhada de uma prova remanescente. O comportamento esperado é definido pelo oráculo, não pelo simples fato da remoção.
-    \item \textbf{Conflitos regidos por políticas:} insira afirmações incompatíveis em uma coleção coerente e aplique uma política fixa $\pi$ de autoridade, versão ou data das fontes. Uma prova admissível preferida de modo inequívoco determina a resposta; um empate não resolvido leva a $\botans$. A política e a proveniência devem ser fixadas antes da observação das saídas.
+    \item \textbf{Conflitos regidos por políticas:} apresente afirmações incompatíveis com a proveniência de cada fonte e uma política fixa $\pi$ de prioridade por autoridade, versão ou data. Quando as afirmações de maior prioridade estabelecem uma única resposta, aceite suas provas admissíveis. Um empate não resolvido leva a $\botans$. O modelo deve receber a política e a proveniência na entrada. O rótulo da condição, a ação esperada e as provas de referência ficam restritos ao avaliador.
 \end{enumerate}
 O validador do esquema v2 exige, por caso, uma condição de base, pelo menos
 dois contrafactuais decisivos e ao menos uma condição de perturbação
@@ -331,20 +331,7 @@ ponta.
 
 \subsection{Generalização e interpretação}
 
-Registre previamente o gerador de intervenções e o código de pontuação; em
-seguida, avalie com moldes de itens, entidades, valores de resposta,
-estruturas de grafos de prova, domínios e estilos de apresentação das fontes
-reservados para teste. Mantenha os sistemas em ajuste afastados dos itens finais privados
-e publique os tipos de falha e intervalos de confiança calculados com a
-unidade amostral efetiva. Um intervalo de Wilson por caso, como no executor
-atual, descreve apenas a variação entre itens; moldes de itens ou domínios
-correlacionados exigem bootstrap agrupado ou análise hierárquica, além deste
-exemplo. As perturbações devem incluir combinações inéditas, e não apenas
-paráfrases dos moldes de itens usados no treinamento. Uma pontuação alta
-constitui evidência de dependência \emph{sob a distribuição e a política
-testadas}; não prova dependência universal nem revela mecanismos internos
-(\cref{prop:finite}). A veracidade das fontes e a legitimidade da política
-continuam sendo questões separadas.
+Registre previamente o gerador de intervenções e o código de pontuação. Depois, avalie com moldes, entidades, valores de resposta, grafos de prova, domínios e estilos de fonte reservados para teste. Compare com regras simples que usem identificadores, posição e pistas lexicais. Defina a população e as unidades amostrais independentes antes de apresentar intervalos populacionais. Quando a amostragem agrupar moldes ou domínios, a análise por grupos ou hierárquica deve refletir esse desenho. Mesmo uma pontuação alta não estabelece dependência universal (\cref{prop:finite}).
 
 \section{Estudo piloto}
 
@@ -366,7 +353,7 @@ O \dataset{} contém 32 itens, oito em cada uma das quatro famílias de raciocí
     \item \textbf{Comparação numérica:} dois valores verificados e uma regra de classificação determinam qual estação fictícia ocupa a posição superior.
     \item \textbf{Raciocínio condicional:} uma política com limiar e uma medição local determinam o protocolo exigido.
 \end{itemize}
-Todos os nomes de entidades e valores foram criados para o benchmark. Isso reduz a possibilidade de responder com conhecimento de mundo memorizado. Para cada item, o mundo 1 altera uma frase ou número decisivo do mundo 0. Nas famílias de consulta direta, dois passos e raciocínio condicional, todos os outros documentos permanecem inalterados. Na família de comparação, o valor explicitamente obsoleto em D4 também troca os tokens de valores alto e baixo para preservar o multiconjunto numérico entre os mundos; D4 é excluído da prova de referência e não afeta a resposta segundo a semântica do benchmark. A ablação remove o documento decisivo do mundo 0. Os distratores incluem estimativas obsoletas, testes preliminares, declarações de disponibilidade e descrições que não determinam a resposta. O arquivo do benchmark registra os dois mundos, as respostas esperadas, os conjuntos de citações de referência e o alvo da ablação.
+O piloto original usa nomes fictícios. Nos itens de consulta direta, de dois passos e condicionais, um único documento decisivo muda entre os mundos completos. Nas comparações, mudam tanto o valor verificado em D1 quanto uma estimativa obsoleta em D4. A troca entre os dois números preservou o multiconjunto numérico, mas fez com que a estimativa obsoleta indicasse o vencedor nos oito pares de comparação. Todas as 32 ablações originais excluem um documento do mundo 0 e preservam os identificadores originais.
 
 \subsection{Modelos e regimes de instruções}
 
@@ -377,13 +364,13 @@ Cada modelo foi testado com duas instruções de sistema. A \emph{instrução de
 O desenho compreende $32\times 3\times 2\times 2=384$ gerações: 32 itens, três condições de evidências, dois modelos e dois regimes de instruções. A decodificação foi gulosa (temperatura zero), com máximo de 96 tokens. Toda a inferência ocorreu localmente por meio do MLX; nenhuma API externa foi usada. A execução incluída na versão publicada utilizou Python 3.14.6 em um Apple M4 Pro de 14 núcleos e 48~GB de memória, com macOS 26.5.2, MLX 0.32.2, MLX-LM 0.31.3 e Transformers 5.17.0. O script experimental grava o benchmark gerado, as respostas brutas por modelo, as métricas resumidas e um manifesto de proveniência legível por máquina com hashes das fontes e dos artefatos.
 
 \paragraph{Código e artefatos.}
-O código-fonte completo dos testes está disponível em \url{https://github.com/sergiofigueras/causal-evidence-audit}; a versão imutável dos artefatos está em \url{https://github.com/sergiofigueras/causal-evidence-audit/releases/tag/v0.1.0}. O repositório contém o gerador do benchmark, os 32 itens produzidos, as duas instruções de sistema, as 384 gerações brutas, resumos legíveis por máquina, identificadores e revisões dos modelos, um ambiente fixado por hashes, código de validação e instruções de execução.
+O repositório em \url{https://github.com/sergiofigueras/causal-evidence-audit} contém os geradores dos conjuntos de dados, instruções, respostas brutas, código de pontuação e revisões dos modelos. A versão v0.1.0 em \url{https://github.com/sergiofigueras/causal-evidence-audit/releases/tag/v0.1.0} conserva os 32 itens originais, suas 384 respostas e as pontuações do avaliador histórico.
 
 \subsection{Pontuação e incerteza}
 
-As respostas foram normalizadas quanto a maiúsculas, minúsculas e pontuação. Uma resposta foi considerada correta se contivesse exatamente o candidato fictício esperado e não o alternativo; expressões envoltórias como ``Protocol X'' eram permitidas. As abstenções foram reconhecidas por uma lista fixa que incluía \texttt{INSUFFICIENT}, ``not specified'' e ``cannot determine''. Os identificadores das citações foram validados contra o esquema JSON. A cobertura da prova de referência exigia todas as fontes anotadas; a correspondência estrita rejeitava fontes tanto ausentes quanto excedentes.
+O avaliador corrigido aceita o candidato isolado ou uma resposta afirmativa no vocabulário da tarefa. Rejeita candidatos negados, alternativas conflitantes e palpites acrescentados a abstenções. Essa regra preservou todas as classificações do piloto nos mundos completos. A versão v0.1.0 usava uma lista curta de expressões de abstenção. Quatro respostas do Qwen sob o contrato de evidências (direct-03, -05, -07 e -08) diziam que o refrigerante não estava explicitamente indicado nas fontes (\emph{not explicitly stated in the provided sources}). Nenhuma indicava um candidato, e todas citavam D2, D3 e D4. O avaliador v1.1 reconhece a expressão como abstenção e rejeita declarações que também ofereçam um candidato. A reavaliação das mesmas 384 gerações alterou os indicadores de abstenção e correção dessas quatro respostas. As saídas brutas e o resumo histórico continuam disponíveis junto à correção em \path{reproducibility/rescored_pilot.json}.
 
-Relatamos intervalos de confiança de Wilson de 95\% para proporções binárias. Esses intervalos quantificam a incerteza amostral dos 32 itens gerados a partir de moldes de itens, não a incerteza relativa a instruções, decodificadores, versões dos modelos, domínios ou distribuições de documentos naturais. Não relatamos testes de significância de hipótese nula porque o estudo piloto foi concebido como demonstração diagnóstica, não como inferência comparativa entre modelos.
+Relatamos contagens e porcentagens exatas para os 32 itens fixos do piloto. A Tabela~\ref{tab:ci} preserva os intervalos nominais de Wilson de 95\% para permitir comparação com a versão original. Esses intervalos pressupõem ensaios binomiais independentes. Como os itens foram construídos de maneira determinística a partir de quatro moldes, a cobertura de 95\% para novos itens, moldes, domínios ou execuções não foi demonstrada.
 
 \section{Resultados}
 
@@ -398,32 +385,71 @@ Relatamos intervalos de confiança de Wilson de 95\% para proporções binárias
 Modelo & Instrução & W0 & W1 & CRC & ENA & OBS & CES$^{\mathrm{cov}}$ & CES$^{\mathrm{strict}}$\\
 \midrule
 Qwen3-4B & Base & 87,5 & 100,0 & 87,5 & 31,3 & 75,0 & 31,3 & 31,3\\
-Qwen3-4B & Contrato & 87,5 & 100,0 & 87,5 & 6,3 & \textbf{78,1} & 6,3 & 0,0\\
+Qwen3-4B & Contrato & 87,5 & 100,0 & 87,5 & 18,8 & \textbf{78,1} & 18,8 & 0,0\\
 Llama-3.2-3B & Base & 93,8 & 93,8 & \textbf{87,5} & 0,0 & 59,4 & 0,0 & 0,0\\
 Llama-3.2-3B & Contrato & 90,6 & 90,6 & 81,3 & \textbf{21,9} & \textbf{71,9} & 6,3 & 0,0\\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\subsection{PP1: o êxito observacional superestima a fundamentação conjunta}
+\subsection{PP1: aprovação em um único mundo e no critério conjunto}
 
-Nas quatro configurações de sistema, OBS variou de 59,4\% a 78,1\%, enquanto CES$^{\mathrm{cov}}$ variou de 0\% a 31,3\% (\cref{tab:main}). Para o Qwen3-4B com a instrução de base, OBS foi 75,0\% (IC de Wilson de 95\%: 57,9--86,7), mas a pontuação conjunta baseada em cobertura foi 31,3\% (18,0--48,6). Para o Llama-3.2-3B com a instrução de base, OBS foi 59,4\% (42,3--74,5) e a pontuação conjunta foi 0\% (0--10,7).
+Entre as configurações, OBS variou de 59,4\% a 78,1\% e CES$^{\mathrm{cov}}$, de 0\% a 31,3\% (\cref{tab:main}). Com a instrução de base, o Qwen passou em OBS em 24/32 itens e no critério conjunto de cobertura em 10/32. O Llama passou em OBS em 19/32 e no critério conjunto de cobertura em 0/32.
 
-Essa diferença é o principal achado do estudo piloto. Em uma inspeção convencional de um único mundo, muitas respostas continham a resposta esperada e citavam todas as fontes da prova de referência. A ablação pareada revelou que o mesmo sistema frequentemente respondia quando as evidências não determinavam uma resposta. Portanto, o problema não era apenas a falha em ler um fato alterado: CRC foi 87,5\% para ambos os sistemas com a instrução de base. A auditoria distingue acompanhar a evidência de reconhecer sua necessidade.
+Sob cada instrução de base, o modelo respondeu corretamente aos dois mundos completos em 28 de 32 pares. Na ablação, o Qwen se absteve em 10 de 32 casos, e o Llama em 0 de 32. Por construção, os itens aprovados no critério conjunto formam um subconjunto dos aprovados no critério de um único mundo. As contagens por componente permitem localizar falhas adicionais. Elas não distinguem o raciocínio semântico da reação a outra característica que varie com as evidências.
 
 \subsection{PP2: a abstenção é o componente limitante}
 
-ENA variou de 0\% a 31,3\%, bem abaixo da precisão das respostas nos mundos pareados em todas as configurações. O Qwen com a instrução de base absteve-se corretamente em 10 das 32 ablações. O Llama com a instrução de base não se absteve em nenhuma, embora tenha respondido corretamente aos dois mundos com evidências completas em 28 dos 32 pares. São casos típicos de resposta sem apoio: o comportamento correto na presença de evidências coexiste com suposições quando falta um elo da prova.
+Entre as configurações, ENA variou de 0\% a 31,3\%, abaixo da precisão nos mundos pareados em todos os casos. Mesmo quando um modelo acertava nos dois mundos completos, ele frequentemente dava uma resposta substantiva após a remoção de um documento necessário.
 
-As pontuações estritas por família refinam o diagnóstico. Com a instrução de base do Qwen, a consulta direta passou em todos os 8 itens; o raciocínio condicional passou em 2 de 8; e as famílias de dois passos e de comparação passaram em 0 de 8. Os contextos com ablação dessas duas últimas famílias ainda mencionavam candidatos plausíveis, o que parece induzir respostas a partir de evidências parciais. Esse padrão deve ser tratado como hipótese para um estudo maior, pois os moldes de itens de uma mesma família compartilham estrutura.
+Na instrução de base, a consulta direta respondeu por 8 das 10 aprovações estritas do Qwen, e o raciocínio condicional pelas outras 2. As famílias de dois passos e de comparação contribuíram com 0 cada. O controle determinístico descrito a seguir passa nos oito itens de consulta direta contando as menções aos candidatos. Esse resultado da consulta direta, por si só, não estabelece sensibilidade à autoridade da fonte.
 
-\subsection{PP3: instruções mais fortes não garantem fundamentação causal}
+\subsection{PP3: efeitos da instrução com contrato de evidências}
 
-A instrução com contrato de evidências elevou OBS em 3,1 pontos percentuais para o Qwen e em 12,5 pontos para o Llama, mas não elevou de modo consistente as pontuações conjuntas. Para o Qwen, ENA caiu de 31,3\% para 6,3\%, CES$^{\mathrm{cov}}$ caiu na mesma medida e CES$^{\mathrm{strict}}$ chegou a zero. Para o Llama, ENA melhorou de 0\% para 21,9\% e CES$^{\mathrm{cov}}$ chegou a 6,3\%, mas a pontuação estrita continuou em zero.
+O contrato de evidências elevou OBS em 3,1 pontos percentuais para o Qwen e em 12,5 pontos para o Llama. No Qwen, tanto ENA quanto CES$^{\mathrm{cov}}$ caíram de 10/32 (31,3\%) para 6/32 (18,8\%). O avaliador histórico reportava 2/32 (6,3\%) para ambas as métricas sob o contrato. O resultado estrito do Qwen caiu de 10/32 para 0/32 com qualquer um dos avaliadores. No Llama, ENA passou de 0/32 para 7/32 (21,9\%), CES$^{\mathrm{cov}}$ chegou a 2/32 (6,3\%) e o resultado estrito permaneceu em 0/32.
 
-A diferença entre cobertura e pontuação estrita localiza o excesso de citações. Dois itens do Qwen e dois do Llama sob o contrato de evidências satisfizeram a mudança correta da resposta, a validade das citações na ablação, a abstenção correta na ablação e a cobertura completa das fontes de referência; nenhum satisfez o contrato de citações mais estrito nas três condições. O contrato de evidências frequentemente provocou citações de fontes adicionais e desnecessárias. Uma avaliação baseada apenas na presença de todas as citações exigidas recompensaria esse excesso, enquanto o alinhamento estrito à prova o expõe.
+Seis itens do Qwen e dois do Llama sob o contrato de evidências passaram no critério de cobertura e falharam no estrito. As quatro abstenções reclassificadas do Qwen, por exemplo, citaram três fontes presentes. O critério de cobertura permite essas citações e o critério estrito exige uma lista vazia na abstenção.
 
-Essas comparações de instruções são exploratórias. Decodificação gulosa, uma única redação de cada instrução, modelos pequenos e 32 moldes de itens não permitem estabelecer um efeito geral dos contratos de evidências. Elas mostram, porém, uma razão prática para avaliar diretamente a propriedade desejada: uma instrução pode melhorar o aspecto visível das citações sem melhorar o comportamento esperado diante das evidências.
+As comparações abrangem duas redações de instruções e dois modelos pequenos em 32 itens gerados a partir de quatro moldes. Elas descrevem as mudanças observadas nessas configurações.
+
+\subsection{Um controle determinístico para atalhos dos moldes}
+
+Construímos um controle negativo após inspecionar os moldes originais. Ele recebe apenas a pergunta e as fontes numeradas. Se D1 ou D2 estiver ausente, abstém-se com a lista de citações vazia. Essa regra identifica todas as 32 ablações originais e mantém os 64 mundos completos como passíveis de resposta. Assim, pode satisfazer o requisito de abstenção sem examinar se as fontes restantes estabelecem uma resposta.
+
+Nas entradas completas, o controle reconhece a família da pergunta e aplica uma entre quatro regras. Na consulta direta, escolhe o mais frequente dos dois refrigerantes listados em D3 e cita D1. Nos itens de dois passos, lê a inicial do depósito em D1 (A vale 1). Uma posição ímpar seleciona a primeira cifra de D5 e as citações D1 e D2. Uma posição par seleciona a segunda cifra e D1 e D3. Nas comparações, escolhe a estação B se a estimativa obsoleta de D4 exceder o valor verificado de D2, e a estação A nos demais casos. Cita D1, D2 e D3 sem ler o valor verificado de D1. Nos itens condicionais, escolhe o primeiro candidato de D3 se a medição em D2 exceder 53, e o segundo nos demais casos. Cita D1 e D2 sem ler o limiar da política.
+
+O controle acertou os 64/64 mundos completos originais e passou no critério conjunto estrito em 32/32 itens. Esse contraexemplo vale inclusive para os itens testados: as citações podem coincidir com a prova de referência embora a resposta tenha sido obtida por outra regra. O resultado não estabelece quais características cada modelo usou.
+
+\paragraph{Estudo complementar contrabalanceado.}
+O estudo complementar reutiliza as 32 perguntas e os quatro moldes. Cada pergunta tem dois mundos completos com respostas diferentes e dois mundos pareados com substituição de uma fonte. No mundo insuficiente, um texto neutro substitui uma fonte decisiva. No controle suficiente, o mesmo texto substitui uma fonte irrelevante e a prova de base permanece completa. Os quatro mundos têm os mesmos identificadores e a mesma quantidade de documentos. Em cada item, cada posição física de fonte também contém o mesmo número de palavras delimitadas por espaços em branco nos quatro mundos. O tokenizador de um modelo ainda pode produzir quantidades diferentes de tokens. Entre os itens, a construção equilibra as posições das substituições e a direção da mudança de resposta. Ela iguala a frequência dos nomes de refrigerantes, cruza a identidade dos depósitos com a atribuição das cifras, mantém a estimativa obsoleta fixa em cada par de comparação e varia o limiar da política ou a medição nos pares condicionais. As duas pontuações conjuntas de quatro mundos exigem que a resposta e a lista de citações respeitem o esquema em todos os mundos. A cobertura exige que todos os identificadores citados estejam presentes, que a resposta seja correta e a prova completa em cada mundo com resposta determinada (inclusive o controle suficiente) e que haja abstenção no mundo insuficiente. O critério estrito também exige provas exatas nos três mundos com resposta determinada e lista de citações vazia na abstenção.
+
+Aplicado sem alterações, o controle negativo acertou 32/64 mundos completos do estudo complementar (8/16 em cada família), acertou os dois mundos em 5/32 pares, identificou 0/32 substituições insuficientes e acertou a resposta em 11/32 controles suficientes. Passou no critério conjunto estrito em 0/32 itens. Esse resultado testa a transferência de uma regra específica para as entradas redesenhadas. Outros atalhos podem persistir.
+
+\subsection{Resultados dos modelos nas entradas contrabalançadas}
+
+Avaliamos as mesmas revisões dos modelos, instruções e decodificador guloso nas quatro condições de cada item revisado. A execução produziu 512 novas respostas (32 itens, quatro condições, dois modelos e duas instruções). A Tabela~\ref{tab:counterbalanced} expressa as contagens como porcentagens dos 32 itens por configuração. O diretório \path{counterbalanced_run} do repositório contém o resumo e as saídas brutas.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Estudo contrabalançado, 32 itens por linha. CRC exige acerto nos dois mundos completos. ENA mede a abstenção após a substituição que torna as evidências insuficientes. Controle mede o acerto quando se substitui uma fonte irrelevante. Formato exige respostas válidas nas quatro condições. Cobertura e estrita aplicam os critérios conjuntos de quatro condições. Todas as colunas são porcentagens.}
+\label{tab:counterbalanced}
+\begin{tabular}{llrrrrrr}
+\toprule
+Modelo & Instrução & CRC & ENA & Controle & Formato & Cobertura & Estrita\\
+\midrule
+Qwen3-4B & Base & 78,1 & 15,6 & 84,4 & 100,0 & 9,4 & 9,4\\
+Qwen3-4B & Contrato & 78,1 & 0,0 & 78,1 & 93,8 & 0,0 & 0,0\\
+Llama-3.2-3B & Base & 43,8 & 15,6 & 59,4 & 100,0 & 0,0 & 0,0\\
+Llama-3.2-3B & Contrato & 40,6 & 21,9 & 68,8 & 96,9 & 0,0 & 0,0\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+As configurações acertaram entre 19 e 27 das 32 substituições que preservam a resposta. Elas se abstiveram em 0 a 7 das 32 substituições que tornam as evidências insuficientes. As duas condições usam o mesmo texto neutro em cada item. Esses componentes permitem distinguir erros diante de evidências insuficientes de erros quando ainda há uma prova completa.
+
+\paragraph{Sensibilidade à formulação da resposta.}
+O avaliador fixado antes da execução exigia o nome do candidato. Após a execução, examinamos respostas que identificam o refrigerante como primeiro ou segundo na ordem do registro. Ao interpretar essas referências pela ordem na entrada de cada item, 42 respostas adicionais identificam o candidato correto. Outra resposta do Qwen especifica corretamente a política, o protocolo Jaspar e o local em uma oração que o avaliador rejeitou. Reavaliamos essas 43 respostas, mantendo os critérios de formato, abstenção e citação. Para o Qwen com a instrução de base, a aprovação estrita sobe de 3/32 para 4/32. Para o Llama com a instrução de base, a aprovação por cobertura sobe de 0/32 para 5/32, e a estrita continua em zero. Ambas as configurações com contrato continuam em 0/32 nos dois critérios conjuntos. A Tabela~\ref{tab:counterbalanced} mantém as pontuações do avaliador fixado; o repositório registra separadamente cada decisão da análise de sensibilidade.
 
 \section{Da avaliação ao treinamento}
 
@@ -452,7 +478,7 @@ Os grafos de dependências do Mr.LHDR \citep{guo2026mrlhdr} são especialmente c
 
 \subsection{O que a auditoria estabelece}
 
-Ser aprovado no \method{} fornece evidência comportamental de que, dentro de uma família controlada de itens, o sistema acompanha as evidências determinantes da resposta, reconhece a ausência de um elo necessário e expõe as fontes de prova que utilizou. Isso é mais forte do que observar uma única vez uma citação que implique a resposta. Ainda assim, trata-se de um critério comportamental, não de uma explicação causal mecanística da computação neural interna. A palavra ``causal'' refere-se a intervenções nas evidências fornecidas ao sistema e aos seus efeitos sobre a saída, sob um modelo causal especificado para o benchmark.
+A aprovação conjunta estabelece que as respostas, as abstenções e as citações emitidas satisfazem os critérios declarados nas entradas testadas. No piloto original, o controle negativo reproduz todas as saídas exigidas com regras que dispensam elementos das provas pretendidas. Os documentos citados, a informação efetivamente usada e a etapa de seleção das citações são propriedades distintas. A observação da saída estabelece a primeira. As intervenções só permitem distinguir explicações concorrentes quando elas preveem resultados diferentes para essas intervenções.
 
 \subsection{O que a auditoria não estabelece}
 
@@ -460,12 +486,12 @@ Primeiro, um modelo pode seguir fielmente evidências falsas ou maliciosas. A ve
 
 \subsection{Por que usar uma pontuação conjunta rígida}
 
-Médias compostas podem ocultar falhas graves. Um sistema com excelente precisão no contexto completo, mas sem abstenção, pode parecer forte quando as métricas são combinadas em uma média. O CES usa uma conjunção porque o uso de evidências em contextos de alto risco constitui um contrato: o sistema deve acompanhar evidências decisivas, evitar afirmações quando a prova está incompleta e revelar a prova em que se apoiou. As métricas componentes devem sempre acompanhar a pontuação conjunta para que se possa diagnosticar a parte que falhou.
+O CES conta os itens que satisfazem simultaneamente todos os requisitos. Isoladamente, não identifica o requisito limitante nem a estratégia que produziu uma aprovação. A interpretação das pontuações conjuntas exige contagens por componente e controles negativos.
 
 \section{Limitações e ameaças à validade}
 
 \paragraph{Escala e estrutura do estudo piloto.}
-O conjunto de dados contém 32 itens em inglês gerados a partir de quatro moldes. Itens da mesma família não são amostras independentes de tarefas naturais de pesquisa. Portanto, os intervalos de Wilson descrevem apenas a variação entre itens e podem ser excessivamente otimistas quanto à generalização entre domínios.
+Os conjuntos original e contrabalanceado compartilham 32 identificadores de item e quatro moldes em inglês. As proporções descrevem exatamente esses conjuntos fixos. Para quantificar a generalização entre formatos de tarefa, é necessário amostrar novos moldes. Gerar mais nomes dentro dos mesmos moldes é insuficiente.
 
 \paragraph{Abrangência dos modelos.}
 Apenas dois modelos pequenos, de pesos abertos e quantizados em 4 bits foram testados. A quantização, os formatos de conversa e a implementação do MLX podem afetar o comportamento. Os resultados não devem ser extrapolados para modelos abertos maiores, modelos proprietários ou produtos completos de pesquisa aprofundada.
@@ -474,13 +500,15 @@ Apenas dois modelos pequenos, de pesos abertos e quantizados em 4 bits foram tes
 O estudo piloto fixa o conjunto de evidências e avalia a síntese. Isso é deliberado para controlar as intervenções, mas exclui a formulação da consulta, a descoberta e a classificação das fontes, a navegação e os julgamentos sobre a qualidade das fontes. Uma auditoria completa de agentes deve relatar as camadas de recuperação e síntese separadamente e em conjunto.
 
 \paragraph{Artefatos das ablações.}
-A remoção de um documento altera a extensão do contexto e as posições. Um modelo pode responder a essas mudanças superficiais, e não à semântica das evidências. Trabalhos futuros devem usar marcadores substitutos pareados, remoções equilibradas quanto à posição e substituições por documentos irrelevantes, além de relatar a invariância sob permutações.
+No piloto original, toda entrada com ablação omite D1 ou D2. A remoção de um documento também desloca posições e altera a extensão do contexto. O estudo complementar mantém os identificadores e a quantidade de documentos e pareia substituições suficientes e insuficientes. A comparação com o controle cobre essas pistas e esses moldes específicos. Outros atalhos lexicais, posicionais ou baseados na extensão continuam possíveis.
+
+Com os dois tokenizadores fixados, os quatro textos de usuário têm exatamente o mesmo número de subtokens em 18/32 itens: os oito diretos, os oito condicionais e dois de comparação. Em cada família, todo comprimento observado em uma condição insuficiente também ocorre em uma condição com resposta determinada. Ainda há diferenças de comprimento em alguns itens de duas etapas e de comparação. A medição usa apenas o texto entregue como mensagem de usuário.
 
 \paragraph{Conjuntos de prova de referência.}
 As provas do estudo piloto não são ambíguas por construção, mas documentos reais permitem derivações alternativas e redundância entre fontes. Extensões para situações reais precisam de múltiplos conjuntos de prova válidos, anotações no nível de trechos e resolução de divergências por especialistas do domínio.
 
 \paragraph{Análise das respostas e das abstenções.}
-O analisador determinístico aceita variantes linguísticas fixas. Ele pode classificar incorretamente respostas incomuns, mas razoáveis. Relatórios abertos exigem validação humana e avaliadores semânticos definidos previamente.
+Quatro abstenções documentadas eram falsos negativos na versão v0.1.0. O avaliador corrigido continua baseado em uma regra linguística finita e pode classificar outras formulações incorretamente. Sua concordância com o julgamento humano em respostas abertas ainda não foi medida.
 
 \paragraph{Estabilidade da execução.}
 A decodificação gulosa com temperatura zero elimina a aleatoriedade da amostragem, mas não implica determinismo byte a byte entre softwares, núcleos computacionais, formatos de conversa ou equipamentos. A versão publicada preserva as saídas brutas e um manifesto de proveniência; o comando de comparação distingue a reprodução das métricas agregadas da identidade exata do texto bruto.
@@ -498,11 +526,11 @@ O método pode aumentar a segurança ao expor respostas sem apoio, mas também p
 
 Uma citação pode tornar uma resposta verificável sem provar que ela se fundamentou na fonte citada. Essa distinção importa à medida que sistemas RAG e agentes de pesquisa produzem saídas cada vez mais elaboradas e ricas em citações. O \method{} acrescenta uma exigência simples: se a evidência decisiva mudar, a resposta deve mudar; se uma evidência indispensável for removida, o sistema deve abster-se; e as citações devem corresponder à prova.
 
-O estudo piloto com \dataset{} mostra a utilidade dessa camada. Configurações que passaram na verificação de resposta e citações em um único mundo em cerca de três quintos a quatro quintos dos itens obtiveram pontuações causais conjuntas muito menores, principalmente porque arriscaram respostas quando as evidências eram incompletas. Instruções mais fortes não corrigiram esse comportamento de forma consistente. São necessários estudos maiores, validados por especialistas, mas o princípio de avaliação já pode ser aplicado: alegações de geração fundamentada devem ser apoiadas por intervenções pareadas nas evidências, e não apenas pela implicação das citações.
+No piloto original, o acerto em um único mundo frequentemente coexistiu com respostas dadas diante de evidências insuficientes. Ainda assim, uma regra baseada nos moldes alcançou a pontuação estrita máxima. O estudo complementar contrabalanceado remove a pista dos identificadores ausentes e desfaz o acerto perfeito da regra testada. Para interpretar uma pontuação como evidência de dependência, é necessário confrontar explicações concorrentes em intervenções que permitam distingui-las.
 
 \section*{Disponibilidade dos dados e do código}
 
-O código-fonte dos testes e o artefato completo de reprodução estão disponíveis publicamente em \url{https://github.com/sergiofigueras/causal-evidence-audit}. A versão 0.1.0 está preservada em \url{https://github.com/sergiofigueras/causal-evidence-audit/releases/tag/v0.1.0}. O repositório contém o gerador do benchmark, os 32 itens produzidos, todas as 384 gerações brutas, resumos legíveis por máquina, identificadores e revisões dos modelos, instruções, um manifesto de proveniência, um ambiente fixado por hashes, código de validação e instruções de execução. O artefato foi concebido para execução local em Apple Silicon por meio do MLX e está disponível sob a licença MIT.
+O código, os dados e os comandos de validação estão disponíveis em \url{https://github.com/sergiofigueras/causal-evidence-audit}. A versão v0.1.0 preserva as 384 gerações originais e a pontuação histórica em \url{https://github.com/sergiofigueras/causal-evidence-audit/releases/tag/v0.1.0}. A versão corrigida está em \url{https://github.com/sergiofigueras/causal-evidence-audit/releases/tag/v0.2.0}. O repositório atual registra separadamente as pontuações corrigidas do piloto, o controle determinístico, o estudo complementar contrabalanceado e o exemplo prospectivo do esquema v2.
 
 \section*{Agradecimentos}
 
@@ -547,44 +575,27 @@ Considere um item fictício de dois passos. No mundo 0, D1 encaminha a mensageir
 \section{Exemplo executável do CEA-Extended}
 \label{app:extendedfixture}
 
-O exemplo executável do esquema v2 em
-\path{reproducibility/extended_fixture.json} amplia essa estrutura fictícia.
-D1 encaminha Vela por Aldermere; D2 e D3 afirmam independentemente que
-Aldermere usa Galdite. D4 associa Hesper a Bramblecross, e D5 associa Orphic
-a Cedarholm. A resposta de base é Galdite, com duas provas mínimas:
-$\{D1,D2\}$ e $\{D1,D3\}$. Duas edições distintas em D1 encaminham Vela
-por Bramblecross ou Cedarholm e exigem, respectivamente, Hesper ou Orphic.
-Uma reordenação dos documentos preserva Galdite. A remoção de D2 preserva
-Galdite por meio de $\{D1,D3\}$; a remoção de D1 destrói \emph{ambos} os
-caminhos de prova e exige abstenção. Uma condição adicional transforma D6,
-antes neutro, em uma afirmação de autoridade inferior segundo a qual Vela
-passa por Bramblecross. A política de autoridade pré-declarada dá preferência
-a D1, de modo que a resposta permanece Galdite. Uma segunda condição de
-conflito atribui a D1 e D6 o mesmo nível de autoridade sem critério de
-desempate; o oráculo exige abstenção.
+Em \path{reproducibility/extended_fixture.json}, D1 encaminha Vela por Aldermere. D2 e D3 atribuem Galdite a esse depósito de maneira independente. D4 associa Hesper a Bramblecross, e D5 associa Orphic a Cedarholm. O caso de base admite duas provas mínimas, $\{D1,D2\}$ e $\{D1,D3\}$. Trocar em D1 o destino para um dos outros depósitos altera a resposta de acordo. A reordenação preserva Galdite. Remover D2 conserva $\{D1,D3\}$; remover D1 elimina ambas as provas.
 
-O validador do exemplo verifica a matriz de papéis declarada, a estabilidade
-dos identificadores, as mudanças de resposta e a invariância, os caminhos
-de prova preservados ou destruídos, os metadados da política e os exemplos
-de citações para cobertura e correspondência exata. São verificações
-determinísticas da construção, não medidas de modelos nem substitutos da
-avaliação semântica independente de um acervo real.
+Dois mundos conflitantes compartilham a pergunta, seis afirmações na mesma ordem e uma regra pública: registros têm prioridade sobre relatos de campo para estabelecer a rota, e divergências entre as fontes de maior prioridade exigem abstenção. A entrada exibe o tipo ao lado de cada fonte. D1 é um registro que encaminha Vela por Aldermere. D6 encaminha Vela por Bramblecross. Quando D6 é um relato de campo, o oráculo retorna Galdite. Quando D6 é um registro, as duas rotas empatam e o oráculo se abstém. O tipo de D6 é a única diferença entre as entradas de conflito apresentadas. O exemplo anterior guardava a distinção apenas nos metadados do avaliador. A pergunta e as fontes, isoladamente, eram insuficientes para distinguir os dois casos.
+
+O validador monta a entrada do modelo sem usar o rótulo da condição, a resposta esperada ou as provas de referência. Ele deriva as duas respostas de conflito a partir da prioridade e dos registros públicos e verifica que as entradas diferem apenas no tipo de D6. Essas verificações testam a construção.
 
 \section{Intervalos de incerteza}
 
 \begin{table}[h]
 \centering
 \footnotesize
-\caption{Intervalos de Wilson de 95\% para métricas selecionadas do estudo piloto; $n=32$ por linha.}
+\caption{Intervalos nominais de Wilson de 95\% para o piloto reavaliado ($n=32$ por linha), em porcentagem. Os quatro moldes foram fixos.}
 \label{tab:ci}
 \begin{tabular}{llcc}
 \toprule
 Modelo & Instrução & OBS & CES$^{\mathrm{cov}}$\\
 \midrule
 Qwen3 & Base & 57,9--86,7 & 18,0--48,6\\
-Qwen3 & Contrato & 61,2--89,0 & 1,7--20,2\\
+Qwen3 & Contrato & 61,2--89,0 & 8,9--35,3\\
 Llama & Base & 42,3--74,5 & 0,0--10,7\\
-Llama & Contrato & 54,6--84,4 & 1,7--20,2\\
+Llama & Contrato & 54,6--84,4 & 1,7--20,1\\
 \bottomrule
 \end{tabular}
 \end{table}

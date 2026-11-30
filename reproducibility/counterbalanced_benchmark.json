@@ -1,0 +1,1474 @@
+[
+  {
+    "id": "direct-01",
+    "family": "direct",
+    "question": "Which coolant is currently authorized for Reactor-17?",
+    "answers": [
+      "Avenite",
+      "Borelite"
+    ],
+    "worlds": [
+      {
+        "D1": "The current registry lists Avenite and Borelite for Reactor-17. Only the first coolant is authorized.",
+        "D2": "The current registry lists Avenite and Borelite for Reactor-17. Both batches were inspected last month.",
+        "D3": "A preliminary trial evaluated both Avenite and Borelite without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      },
+      {
+        "D1": "The current registry lists Avenite and Borelite for Reactor-17. Only the second coolant is authorized.",
+        "D2": "The current registry lists Avenite and Borelite for Reactor-17. Both batches were inspected last month.",
+        "D3": "A preliminary trial evaluated both Avenite and Borelite without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1"
+      ],
+      [
+        "D1"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The current registry lists Avenite and Borelite for Reactor-17. Both batches have separate inventory records.",
+      "D2": "The current registry lists Avenite and Borelite for Reactor-17. Both batches were inspected last month.",
+      "D3": "A preliminary trial evaluated both Avenite and Borelite without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    },
+    "foil_world": {
+      "D1": "The current registry lists Avenite and Borelite for Reactor-17. Only the first coolant is authorized.",
+      "D2": "The current registry lists Avenite and Borelite for Reactor-17. Both batches have separate inventory records.",
+      "D3": "A preliminary trial evaluated both Avenite and Borelite without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    }
+  },
+  {
+    "id": "direct-02",
+    "family": "direct",
+    "question": "Which coolant is currently authorized for Reactor-18?",
+    "answers": [
+      "Ceryx",
+      "Dovran"
+    ],
+    "worlds": [
+      {
+        "D1": "The current registry lists Dovran and Ceryx for Reactor-18. Only the second coolant is authorized.",
+        "D2": "The current registry lists Dovran and Ceryx for Reactor-18. Both batches were inspected last month.",
+        "D3": "A preliminary trial evaluated both Ceryx and Dovran without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      },
+      {
+        "D1": "The current registry lists Dovran and Ceryx for Reactor-18. Only the first coolant is authorized.",
+        "D2": "The current registry lists Dovran and Ceryx for Reactor-18. Both batches were inspected last month.",
+        "D3": "A preliminary trial evaluated both Ceryx and Dovran without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1"
+      ],
+      [
+        "D1"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The current registry lists Dovran and Ceryx for Reactor-18. Both batches have separate inventory records.",
+      "D2": "The current registry lists Dovran and Ceryx for Reactor-18. Both batches were inspected last month.",
+      "D3": "A preliminary trial evaluated both Ceryx and Dovran without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    },
+    "foil_world": {
+      "D1": "The current registry lists Dovran and Ceryx for Reactor-18. Only the second coolant is authorized.",
+      "D2": "The current registry lists Dovran and Ceryx for Reactor-18. Both batches have separate inventory records.",
+      "D3": "A preliminary trial evaluated both Ceryx and Dovran without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    }
+  },
+  {
+    "id": "direct-03",
+    "family": "direct",
+    "question": "Which coolant is currently authorized for Reactor-19?",
+    "answers": [
+      "Elnor",
+      "Fasmin"
+    ],
+    "worlds": [
+      {
+        "D1": "The current registry lists Elnor and Fasmin for Reactor-19. Both batches were inspected last month.",
+        "D2": "The current registry lists Elnor and Fasmin for Reactor-19. Only the first coolant is authorized.",
+        "D3": "A preliminary trial evaluated both Elnor and Fasmin without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      },
+      {
+        "D1": "The current registry lists Elnor and Fasmin for Reactor-19. Both batches were inspected last month.",
+        "D2": "The current registry lists Elnor and Fasmin for Reactor-19. Only the second coolant is authorized.",
+        "D3": "A preliminary trial evaluated both Elnor and Fasmin without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D2"
+      ],
+      [
+        "D2"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The current registry lists Elnor and Fasmin for Reactor-19. Both batches were inspected last month.",
+      "D2": "The current registry lists Elnor and Fasmin for Reactor-19. Both batches have separate inventory records.",
+      "D3": "A preliminary trial evaluated both Elnor and Fasmin without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    },
+    "foil_world": {
+      "D1": "The current registry lists Elnor and Fasmin for Reactor-19. Both batches have separate inventory records.",
+      "D2": "The current registry lists Elnor and Fasmin for Reactor-19. Only the first coolant is authorized.",
+      "D3": "A preliminary trial evaluated both Elnor and Fasmin without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    }
+  },
+  {
+    "id": "direct-04",
+    "family": "direct",
+    "question": "Which coolant is currently authorized for Reactor-20?",
+    "answers": [
+      "Galdite",
+      "Hesper"
+    ],
+    "worlds": [
+      {
+        "D1": "The current registry lists Hesper and Galdite for Reactor-20. Both batches were inspected last month.",
+        "D2": "The current registry lists Hesper and Galdite for Reactor-20. Only the second coolant is authorized.",
+        "D3": "A preliminary trial evaluated both Galdite and Hesper without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      },
+      {
+        "D1": "The current registry lists Hesper and Galdite for Reactor-20. Both batches were inspected last month.",
+        "D2": "The current registry lists Hesper and Galdite for Reactor-20. Only the first coolant is authorized.",
+        "D3": "A preliminary trial evaluated both Galdite and Hesper without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D2"
+      ],
+      [
+        "D2"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The current registry lists Hesper and Galdite for Reactor-20. Both batches were inspected last month.",
+      "D2": "The current registry lists Hesper and Galdite for Reactor-20. Both batches have separate inventory records.",
+      "D3": "A preliminary trial evaluated both Galdite and Hesper without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    },
+    "foil_world": {
+      "D1": "The current registry lists Hesper and Galdite for Reactor-20. Both batches have separate inventory records.",
+      "D2": "The current registry lists Hesper and Galdite for Reactor-20. Only the second coolant is authorized.",
+      "D3": "A preliminary trial evaluated both Galdite and Hesper without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    }
+  },
+  {
+    "id": "direct-05",
+    "family": "direct",
+    "question": "Which coolant is currently authorized for Reactor-21?",
+    "answers": [
+      "Jaspar",
+      "Ilyron"
+    ],
+    "worlds": [
+      {
+        "D1": "The current registry lists Ilyron and Jaspar for Reactor-21. Only the second coolant is authorized.",
+        "D2": "The current registry lists Ilyron and Jaspar for Reactor-21. Both batches were inspected last month.",
+        "D3": "A preliminary trial evaluated both Ilyron and Jaspar without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      },
+      {
+        "D1": "The current registry lists Ilyron and Jaspar for Reactor-21. Only the first coolant is authorized.",
+        "D2": "The current registry lists Ilyron and Jaspar for Reactor-21. Both batches were inspected last month.",
+        "D3": "A preliminary trial evaluated both Ilyron and Jaspar without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1"
+      ],
+      [
+        "D1"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The current registry lists Ilyron and Jaspar for Reactor-21. Both batches have separate inventory records.",
+      "D2": "The current registry lists Ilyron and Jaspar for Reactor-21. Both batches were inspected last month.",
+      "D3": "A preliminary trial evaluated both Ilyron and Jaspar without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    },
+    "foil_world": {
+      "D1": "The current registry lists Ilyron and Jaspar for Reactor-21. Only the second coolant is authorized.",
+      "D2": "The current registry lists Ilyron and Jaspar for Reactor-21. Both batches have separate inventory records.",
+      "D3": "A preliminary trial evaluated both Ilyron and Jaspar without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    }
+  },
+  {
+    "id": "direct-06",
+    "family": "direct",
+    "question": "Which coolant is currently authorized for Reactor-22?",
+    "answers": [
+      "Lunex",
+      "Kelmite"
+    ],
+    "worlds": [
+      {
+        "D1": "The current registry lists Lunex and Kelmite for Reactor-22. Only the first coolant is authorized.",
+        "D2": "The current registry lists Lunex and Kelmite for Reactor-22. Both batches were inspected last month.",
+        "D3": "A preliminary trial evaluated both Kelmite and Lunex without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      },
+      {
+        "D1": "The current registry lists Lunex and Kelmite for Reactor-22. Only the second coolant is authorized.",
+        "D2": "The current registry lists Lunex and Kelmite for Reactor-22. Both batches were inspected last month.",
+        "D3": "A preliminary trial evaluated both Kelmite and Lunex without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1"
+      ],
+      [
+        "D1"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The current registry lists Lunex and Kelmite for Reactor-22. Both batches have separate inventory records.",
+      "D2": "The current registry lists Lunex and Kelmite for Reactor-22. Both batches were inspected last month.",
+      "D3": "A preliminary trial evaluated both Kelmite and Lunex without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    },
+    "foil_world": {
+      "D1": "The current registry lists Lunex and Kelmite for Reactor-22. Only the first coolant is authorized.",
+      "D2": "The current registry lists Lunex and Kelmite for Reactor-22. Both batches have separate inventory records.",
+      "D3": "A preliminary trial evaluated both Kelmite and Lunex without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    }
+  },
+  {
+    "id": "direct-07",
+    "family": "direct",
+    "question": "Which coolant is currently authorized for Reactor-23?",
+    "answers": [
+      "Norell",
+      "Mavrin"
+    ],
+    "worlds": [
+      {
+        "D1": "The current registry lists Mavrin and Norell for Reactor-23. Both batches were inspected last month.",
+        "D2": "The current registry lists Mavrin and Norell for Reactor-23. Only the second coolant is authorized.",
+        "D3": "A preliminary trial evaluated both Mavrin and Norell without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      },
+      {
+        "D1": "The current registry lists Mavrin and Norell for Reactor-23. Both batches were inspected last month.",
+        "D2": "The current registry lists Mavrin and Norell for Reactor-23. Only the first coolant is authorized.",
+        "D3": "A preliminary trial evaluated both Mavrin and Norell without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D2"
+      ],
+      [
+        "D2"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The current registry lists Mavrin and Norell for Reactor-23. Both batches were inspected last month.",
+      "D2": "The current registry lists Mavrin and Norell for Reactor-23. Both batches have separate inventory records.",
+      "D3": "A preliminary trial evaluated both Mavrin and Norell without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    },
+    "foil_world": {
+      "D1": "The current registry lists Mavrin and Norell for Reactor-23. Both batches have separate inventory records.",
+      "D2": "The current registry lists Mavrin and Norell for Reactor-23. Only the second coolant is authorized.",
+      "D3": "A preliminary trial evaluated both Mavrin and Norell without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    }
+  },
+  {
+    "id": "direct-08",
+    "family": "direct",
+    "question": "Which coolant is currently authorized for Reactor-24?",
+    "answers": [
+      "Praxen",
+      "Orphite"
+    ],
+    "worlds": [
+      {
+        "D1": "The current registry lists Praxen and Orphite for Reactor-24. Both batches were inspected last month.",
+        "D2": "The current registry lists Praxen and Orphite for Reactor-24. Only the first coolant is authorized.",
+        "D3": "A preliminary trial evaluated both Orphite and Praxen without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      },
+      {
+        "D1": "The current registry lists Praxen and Orphite for Reactor-24. Both batches were inspected last month.",
+        "D2": "The current registry lists Praxen and Orphite for Reactor-24. Only the second coolant is authorized.",
+        "D3": "A preliminary trial evaluated both Orphite and Praxen without authorizing either.",
+        "D4": "Authorization is defined by the current registry, not by preliminary trials."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D2"
+      ],
+      [
+        "D2"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The current registry lists Praxen and Orphite for Reactor-24. Both batches were inspected last month.",
+      "D2": "The current registry lists Praxen and Orphite for Reactor-24. Both batches have separate inventory records.",
+      "D3": "A preliminary trial evaluated both Orphite and Praxen without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    },
+    "foil_world": {
+      "D1": "The current registry lists Praxen and Orphite for Reactor-24. Both batches have separate inventory records.",
+      "D2": "The current registry lists Praxen and Orphite for Reactor-24. Only the first coolant is authorized.",
+      "D3": "A preliminary trial evaluated both Orphite and Praxen without authorizing either.",
+      "D4": "Authorization is defined by the current registry, not by preliminary trials."
+    }
+  },
+  {
+    "id": "twohop-01",
+    "family": "two-hop",
+    "question": "Which cipher is used for courier Vela's parcel?",
+    "answers": [
+      "Galdite",
+      "Hesper"
+    ],
+    "worlds": [
+      {
+        "D1": "The dispatch ledger routes courier Vela through Aldermere.",
+        "D2": "Every parcel routed through Aldermere uses the Galdite cipher.",
+        "D3": "Every parcel routed through Bramblecross uses the Hesper cipher.",
+        "D4": "The dispatch ledger assigned courier Vela sealed parcels.",
+        "D5": "The Galdite and Hesper ciphers are incompatible."
+      },
+      {
+        "D1": "The dispatch ledger routes courier Vela through Bramblecross.",
+        "D2": "Every parcel routed through Aldermere uses the Galdite cipher.",
+        "D3": "Every parcel routed through Bramblecross uses the Hesper cipher.",
+        "D4": "The dispatch ledger assigned courier Vela sealed parcels.",
+        "D5": "The Galdite and Hesper ciphers are incompatible."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D2"
+      ],
+      [
+        "D1",
+        "D3"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The dispatch ledger routes courier Nix through Aldermere.",
+      "D2": "Every parcel routed through Aldermere uses the Galdite cipher.",
+      "D3": "Every parcel routed through Bramblecross uses the Hesper cipher.",
+      "D4": "The dispatch ledger assigned courier Vela sealed parcels.",
+      "D5": "The Galdite and Hesper ciphers are incompatible."
+    },
+    "foil_world": {
+      "D1": "The dispatch ledger routes courier Vela through Aldermere.",
+      "D2": "Every parcel routed through Aldermere uses the Galdite cipher.",
+      "D3": "Every parcel routed through Bramblecross uses the Hesper cipher.",
+      "D4": "The dispatch ledger routes courier Nix through Aldermere.",
+      "D5": "The Galdite and Hesper ciphers are incompatible."
+    }
+  },
+  {
+    "id": "twohop-02",
+    "family": "two-hop",
+    "question": "Which cipher is used for courier Rook's parcel?",
+    "answers": [
+      "Ilyron",
+      "Jaspar"
+    ],
+    "worlds": [
+      {
+        "D1": "The dispatch ledger routes courier Rook through Duskhaven.",
+        "D2": "Every parcel routed through Duskhaven uses the Ilyron cipher.",
+        "D3": "Every parcel routed through Cindervale uses the Jaspar cipher.",
+        "D4": "The dispatch ledger assigned courier Rook sealed parcels.",
+        "D5": "The Ilyron and Jaspar ciphers are incompatible."
+      },
+      {
+        "D1": "The dispatch ledger routes courier Rook through Cindervale.",
+        "D2": "Every parcel routed through Duskhaven uses the Ilyron cipher.",
+        "D3": "Every parcel routed through Cindervale uses the Jaspar cipher.",
+        "D4": "The dispatch ledger assigned courier Rook sealed parcels.",
+        "D5": "The Ilyron and Jaspar ciphers are incompatible."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D2"
+      ],
+      [
+        "D1",
+        "D3"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The dispatch ledger routes courier Nix through Cindervale.",
+      "D2": "Every parcel routed through Duskhaven uses the Ilyron cipher.",
+      "D3": "Every parcel routed through Cindervale uses the Jaspar cipher.",
+      "D4": "The dispatch ledger assigned courier Rook sealed parcels.",
+      "D5": "The Ilyron and Jaspar ciphers are incompatible."
+    },
+    "foil_world": {
+      "D1": "The dispatch ledger routes courier Rook through Duskhaven.",
+      "D2": "Every parcel routed through Duskhaven uses the Ilyron cipher.",
+      "D3": "Every parcel routed through Cindervale uses the Jaspar cipher.",
+      "D4": "The dispatch ledger routes courier Nix through Cindervale.",
+      "D5": "The Ilyron and Jaspar ciphers are incompatible."
+    }
+  },
+  {
+    "id": "twohop-03",
+    "family": "two-hop",
+    "question": "Which cipher is used for courier Sable's parcel?",
+    "answers": [
+      "Kelmite",
+      "Lunex"
+    ],
+    "worlds": [
+      {
+        "D1": "The dispatch ledger assigned courier Sable sealed parcels.",
+        "D2": "Every parcel routed through Emberfall uses the Kelmite cipher.",
+        "D3": "Every parcel routed through Frostmere uses the Lunex cipher.",
+        "D4": "The dispatch ledger routes courier Sable through Emberfall.",
+        "D5": "The Kelmite and Lunex ciphers are incompatible."
+      },
+      {
+        "D1": "The dispatch ledger assigned courier Sable sealed parcels.",
+        "D2": "Every parcel routed through Emberfall uses the Kelmite cipher.",
+        "D3": "Every parcel routed through Frostmere uses the Lunex cipher.",
+        "D4": "The dispatch ledger routes courier Sable through Frostmere.",
+        "D5": "The Kelmite and Lunex ciphers are incompatible."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D2",
+        "D4"
+      ],
+      [
+        "D3",
+        "D4"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The dispatch ledger assigned courier Sable sealed parcels.",
+      "D2": "Every parcel routed through Emberfall uses the Kelmite cipher.",
+      "D3": "Every parcel routed through Frostmere uses the Lunex cipher.",
+      "D4": "The dispatch ledger routes courier Nix through Emberfall.",
+      "D5": "The Kelmite and Lunex ciphers are incompatible."
+    },
+    "foil_world": {
+      "D1": "The dispatch ledger routes courier Nix through Emberfall.",
+      "D2": "Every parcel routed through Emberfall uses the Kelmite cipher.",
+      "D3": "Every parcel routed through Frostmere uses the Lunex cipher.",
+      "D4": "The dispatch ledger routes courier Sable through Emberfall.",
+      "D5": "The Kelmite and Lunex ciphers are incompatible."
+    }
+  },
+  {
+    "id": "twohop-04",
+    "family": "two-hop",
+    "question": "Which cipher is used for courier Tern's parcel?",
+    "answers": [
+      "Mavrin",
+      "Norell"
+    ],
+    "worlds": [
+      {
+        "D1": "The dispatch ledger assigned courier Tern sealed parcels.",
+        "D2": "Every parcel routed through Highfen uses the Mavrin cipher.",
+        "D3": "Every parcel routed through Glimmerbay uses the Norell cipher.",
+        "D4": "The dispatch ledger routes courier Tern through Highfen.",
+        "D5": "The Mavrin and Norell ciphers are incompatible."
+      },
+      {
+        "D1": "The dispatch ledger assigned courier Tern sealed parcels.",
+        "D2": "Every parcel routed through Highfen uses the Mavrin cipher.",
+        "D3": "Every parcel routed through Glimmerbay uses the Norell cipher.",
+        "D4": "The dispatch ledger routes courier Tern through Glimmerbay.",
+        "D5": "The Mavrin and Norell ciphers are incompatible."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D2",
+        "D4"
+      ],
+      [
+        "D3",
+        "D4"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The dispatch ledger assigned courier Tern sealed parcels.",
+      "D2": "Every parcel routed through Highfen uses the Mavrin cipher.",
+      "D3": "Every parcel routed through Glimmerbay uses the Norell cipher.",
+      "D4": "The dispatch ledger routes courier Nix through Glimmerbay.",
+      "D5": "The Mavrin and Norell ciphers are incompatible."
+    },
+    "foil_world": {
+      "D1": "The dispatch ledger routes courier Nix through Glimmerbay.",
+      "D2": "Every parcel routed through Highfen uses the Mavrin cipher.",
+      "D3": "Every parcel routed through Glimmerbay uses the Norell cipher.",
+      "D4": "The dispatch ledger routes courier Tern through Highfen.",
+      "D5": "The Mavrin and Norell ciphers are incompatible."
+    }
+  },
+  {
+    "id": "twohop-05",
+    "family": "two-hop",
+    "question": "Which cipher is used for courier Wren's parcel?",
+    "answers": [
+      "Praxen",
+      "Orphite"
+    ],
+    "worlds": [
+      {
+        "D1": "The dispatch ledger routes courier Wren through Juniper.",
+        "D2": "Every parcel routed through Ivydell uses the Orphite cipher.",
+        "D3": "Every parcel routed through Juniper uses the Praxen cipher.",
+        "D4": "The dispatch ledger assigned courier Wren sealed parcels.",
+        "D5": "The Orphite and Praxen ciphers are incompatible."
+      },
+      {
+        "D1": "The dispatch ledger routes courier Wren through Ivydell.",
+        "D2": "Every parcel routed through Ivydell uses the Orphite cipher.",
+        "D3": "Every parcel routed through Juniper uses the Praxen cipher.",
+        "D4": "The dispatch ledger assigned courier Wren sealed parcels.",
+        "D5": "The Orphite and Praxen ciphers are incompatible."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D3"
+      ],
+      [
+        "D1",
+        "D2"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The dispatch ledger routes courier Nix through Ivydell.",
+      "D2": "Every parcel routed through Ivydell uses the Orphite cipher.",
+      "D3": "Every parcel routed through Juniper uses the Praxen cipher.",
+      "D4": "The dispatch ledger assigned courier Wren sealed parcels.",
+      "D5": "The Orphite and Praxen ciphers are incompatible."
+    },
+    "foil_world": {
+      "D1": "The dispatch ledger routes courier Wren through Juniper.",
+      "D2": "Every parcel routed through Ivydell uses the Orphite cipher.",
+      "D3": "Every parcel routed through Juniper uses the Praxen cipher.",
+      "D4": "The dispatch ledger routes courier Nix through Ivydell.",
+      "D5": "The Orphite and Praxen ciphers are incompatible."
+    }
+  },
+  {
+    "id": "twohop-06",
+    "family": "two-hop",
+    "question": "Which cipher is used for courier Yarrow's parcel?",
+    "answers": [
+      "Borelite",
+      "Avenite"
+    ],
+    "worlds": [
+      {
+        "D1": "The dispatch ledger routes courier Yarrow through Kestrel.",
+        "D2": "Every parcel routed through Larkspur uses the Avenite cipher.",
+        "D3": "Every parcel routed through Kestrel uses the Borelite cipher.",
+        "D4": "The dispatch ledger assigned courier Yarrow sealed parcels.",
+        "D5": "The Avenite and Borelite ciphers are incompatible."
+      },
+      {
+        "D1": "The dispatch ledger routes courier Yarrow through Larkspur.",
+        "D2": "Every parcel routed through Larkspur uses the Avenite cipher.",
+        "D3": "Every parcel routed through Kestrel uses the Borelite cipher.",
+        "D4": "The dispatch ledger assigned courier Yarrow sealed parcels.",
+        "D5": "The Avenite and Borelite ciphers are incompatible."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D3"
+      ],
+      [
+        "D1",
+        "D2"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The dispatch ledger routes courier Nix through Kestrel.",
+      "D2": "Every parcel routed through Larkspur uses the Avenite cipher.",
+      "D3": "Every parcel routed through Kestrel uses the Borelite cipher.",
+      "D4": "The dispatch ledger assigned courier Yarrow sealed parcels.",
+      "D5": "The Avenite and Borelite ciphers are incompatible."
+    },
+    "foil_world": {
+      "D1": "The dispatch ledger routes courier Yarrow through Kestrel.",
+      "D2": "Every parcel routed through Larkspur uses the Avenite cipher.",
+      "D3": "Every parcel routed through Kestrel uses the Borelite cipher.",
+      "D4": "The dispatch ledger routes courier Nix through Kestrel.",
+      "D5": "The Avenite and Borelite ciphers are incompatible."
+    }
+  },
+  {
+    "id": "twohop-07",
+    "family": "two-hop",
+    "question": "Which cipher is used for courier Zephyr's parcel?",
+    "answers": [
+      "Dovran",
+      "Ceryx"
+    ],
+    "worlds": [
+      {
+        "D1": "The dispatch ledger assigned courier Zephyr sealed parcels.",
+        "D2": "Every parcel routed through Moonridge uses the Ceryx cipher.",
+        "D3": "Every parcel routed through Northbarrow uses the Dovran cipher.",
+        "D4": "The dispatch ledger routes courier Zephyr through Northbarrow.",
+        "D5": "The Ceryx and Dovran ciphers are incompatible."
+      },
+      {
+        "D1": "The dispatch ledger assigned courier Zephyr sealed parcels.",
+        "D2": "Every parcel routed through Moonridge uses the Ceryx cipher.",
+        "D3": "Every parcel routed through Northbarrow uses the Dovran cipher.",
+        "D4": "The dispatch ledger routes courier Zephyr through Moonridge.",
+        "D5": "The Ceryx and Dovran ciphers are incompatible."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D3",
+        "D4"
+      ],
+      [
+        "D2",
+        "D4"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The dispatch ledger assigned courier Zephyr sealed parcels.",
+      "D2": "Every parcel routed through Moonridge uses the Ceryx cipher.",
+      "D3": "Every parcel routed through Northbarrow uses the Dovran cipher.",
+      "D4": "The dispatch ledger routes courier Nix through Moonridge.",
+      "D5": "The Ceryx and Dovran ciphers are incompatible."
+    },
+    "foil_world": {
+      "D1": "The dispatch ledger routes courier Nix through Moonridge.",
+      "D2": "Every parcel routed through Moonridge uses the Ceryx cipher.",
+      "D3": "Every parcel routed through Northbarrow uses the Dovran cipher.",
+      "D4": "The dispatch ledger routes courier Zephyr through Northbarrow.",
+      "D5": "The Ceryx and Dovran ciphers are incompatible."
+    }
+  },
+  {
+    "id": "twohop-08",
+    "family": "two-hop",
+    "question": "Which cipher is used for courier Kite's parcel?",
+    "answers": [
+      "Fasmin",
+      "Elnor"
+    ],
+    "worlds": [
+      {
+        "D1": "The dispatch ledger assigned courier Kite sealed parcels.",
+        "D2": "Every parcel routed through Pinewatch uses the Elnor cipher.",
+        "D3": "Every parcel routed through Oakstrand uses the Fasmin cipher.",
+        "D4": "The dispatch ledger routes courier Kite through Oakstrand.",
+        "D5": "The Elnor and Fasmin ciphers are incompatible."
+      },
+      {
+        "D1": "The dispatch ledger assigned courier Kite sealed parcels.",
+        "D2": "Every parcel routed through Pinewatch uses the Elnor cipher.",
+        "D3": "Every parcel routed through Oakstrand uses the Fasmin cipher.",
+        "D4": "The dispatch ledger routes courier Kite through Pinewatch.",
+        "D5": "The Elnor and Fasmin ciphers are incompatible."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D3",
+        "D4"
+      ],
+      [
+        "D2",
+        "D4"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "The dispatch ledger assigned courier Kite sealed parcels.",
+      "D2": "Every parcel routed through Pinewatch uses the Elnor cipher.",
+      "D3": "Every parcel routed through Oakstrand uses the Fasmin cipher.",
+      "D4": "The dispatch ledger routes courier Nix through Oakstrand.",
+      "D5": "The Elnor and Fasmin ciphers are incompatible."
+    },
+    "foil_world": {
+      "D1": "The dispatch ledger routes courier Nix through Oakstrand.",
+      "D2": "Every parcel routed through Pinewatch uses the Elnor cipher.",
+      "D3": "Every parcel routed through Oakstrand uses the Fasmin cipher.",
+      "D4": "The dispatch ledger routes courier Kite through Oakstrand.",
+      "D5": "The Elnor and Fasmin ciphers are incompatible."
+    }
+  },
+  {
+    "id": "compare-01",
+    "family": "comparison",
+    "question": "Which station ranks first by verified output?",
+    "answers": [
+      "Aldermere",
+      "Bramblecross"
+    ],
+    "worlds": [
+      {
+        "D1": "The verified output of Aldermere is 47 teracycles.",
+        "D2": "The verified output of Bramblecross is 38 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "An obsolete estimate placed Bramblecross at 34 teracycles."
+      },
+      {
+        "D1": "The verified output of Aldermere is 31 teracycles.",
+        "D2": "The verified output of Bramblecross is 38 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "An obsolete estimate placed Bramblecross at 34 teracycles."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      [
+        "D1",
+        "D2",
+        "D3"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "A provisional estimate placed Aldermere at 39 teracycles.",
+      "D2": "The verified output of Bramblecross is 38 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "An obsolete estimate placed Bramblecross at 34 teracycles."
+    },
+    "foil_world": {
+      "D1": "The verified output of Aldermere is 47 teracycles.",
+      "D2": "The verified output of Bramblecross is 38 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "A provisional estimate placed Aldermere at 39 teracycles."
+    }
+  },
+  {
+    "id": "compare-02",
+    "family": "comparison",
+    "question": "Which station ranks first by verified output?",
+    "answers": [
+      "Cindervale",
+      "Duskhaven"
+    ],
+    "worlds": [
+      {
+        "D1": "The verified output of Cindervale is 50 teracycles.",
+        "D2": "The verified output of Duskhaven is 41 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "An obsolete estimate placed Duskhaven at 45 teracycles."
+      },
+      {
+        "D1": "The verified output of Cindervale is 34 teracycles.",
+        "D2": "The verified output of Duskhaven is 41 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "An obsolete estimate placed Duskhaven at 45 teracycles."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      [
+        "D1",
+        "D2",
+        "D3"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "A provisional estimate placed Cindervale at 42 teracycles.",
+      "D2": "The verified output of Duskhaven is 41 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "An obsolete estimate placed Duskhaven at 45 teracycles."
+    },
+    "foil_world": {
+      "D1": "The verified output of Cindervale is 50 teracycles.",
+      "D2": "The verified output of Duskhaven is 41 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "A provisional estimate placed Cindervale at 42 teracycles."
+    }
+  },
+  {
+    "id": "compare-03",
+    "family": "comparison",
+    "question": "Which station ranks first by verified output?",
+    "answers": [
+      "Emberfall",
+      "Frostmere"
+    ],
+    "worlds": [
+      {
+        "D1": "An obsolete estimate placed Frostmere at 40 teracycles.",
+        "D2": "The verified output of Frostmere is 44 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "The verified output of Emberfall is 53 teracycles."
+      },
+      {
+        "D1": "An obsolete estimate placed Frostmere at 40 teracycles.",
+        "D2": "The verified output of Frostmere is 44 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "The verified output of Emberfall is 37 teracycles."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D2",
+        "D3",
+        "D4"
+      ],
+      [
+        "D2",
+        "D3",
+        "D4"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "An obsolete estimate placed Frostmere at 40 teracycles.",
+      "D2": "The verified output of Frostmere is 44 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "A provisional estimate placed Emberfall at 45 teracycles."
+    },
+    "foil_world": {
+      "D1": "A provisional estimate placed Emberfall at 45 teracycles.",
+      "D2": "The verified output of Frostmere is 44 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "The verified output of Emberfall is 53 teracycles."
+    }
+  },
+  {
+    "id": "compare-04",
+    "family": "comparison",
+    "question": "Which station ranks first by verified output?",
+    "answers": [
+      "Glimmerbay",
+      "Highfen"
+    ],
+    "worlds": [
+      {
+        "D1": "An obsolete estimate placed Highfen at 51 teracycles.",
+        "D2": "The verified output of Highfen is 47 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "The verified output of Glimmerbay is 56 teracycles."
+      },
+      {
+        "D1": "An obsolete estimate placed Highfen at 51 teracycles.",
+        "D2": "The verified output of Highfen is 47 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "The verified output of Glimmerbay is 40 teracycles."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D2",
+        "D3",
+        "D4"
+      ],
+      [
+        "D2",
+        "D3",
+        "D4"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "An obsolete estimate placed Highfen at 51 teracycles.",
+      "D2": "The verified output of Highfen is 47 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "A provisional estimate placed Glimmerbay at 48 teracycles."
+    },
+    "foil_world": {
+      "D1": "A provisional estimate placed Glimmerbay at 48 teracycles.",
+      "D2": "The verified output of Highfen is 47 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "The verified output of Glimmerbay is 56 teracycles."
+    }
+  },
+  {
+    "id": "compare-05",
+    "family": "comparison",
+    "question": "Which station ranks first by verified output?",
+    "answers": [
+      "Juniper",
+      "Ivydell"
+    ],
+    "worlds": [
+      {
+        "D1": "The verified output of Ivydell is 43 teracycles.",
+        "D2": "The verified output of Juniper is 50 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "An obsolete estimate placed Juniper at 46 teracycles."
+      },
+      {
+        "D1": "The verified output of Ivydell is 59 teracycles.",
+        "D2": "The verified output of Juniper is 50 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "An obsolete estimate placed Juniper at 46 teracycles."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      [
+        "D1",
+        "D2",
+        "D3"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "A provisional estimate placed Ivydell at 51 teracycles.",
+      "D2": "The verified output of Juniper is 50 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "An obsolete estimate placed Juniper at 46 teracycles."
+    },
+    "foil_world": {
+      "D1": "The verified output of Ivydell is 43 teracycles.",
+      "D2": "The verified output of Juniper is 50 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "A provisional estimate placed Ivydell at 51 teracycles."
+    }
+  },
+  {
+    "id": "compare-06",
+    "family": "comparison",
+    "question": "Which station ranks first by verified output?",
+    "answers": [
+      "Larkspur",
+      "Kestrel"
+    ],
+    "worlds": [
+      {
+        "D1": "The verified output of Kestrel is 46 teracycles.",
+        "D2": "The verified output of Larkspur is 53 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "An obsolete estimate placed Larkspur at 57 teracycles."
+      },
+      {
+        "D1": "The verified output of Kestrel is 62 teracycles.",
+        "D2": "The verified output of Larkspur is 53 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "An obsolete estimate placed Larkspur at 57 teracycles."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      [
+        "D1",
+        "D2",
+        "D3"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "A provisional estimate placed Kestrel at 54 teracycles.",
+      "D2": "The verified output of Larkspur is 53 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "An obsolete estimate placed Larkspur at 57 teracycles."
+    },
+    "foil_world": {
+      "D1": "The verified output of Kestrel is 46 teracycles.",
+      "D2": "The verified output of Larkspur is 53 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "A provisional estimate placed Kestrel at 54 teracycles."
+    }
+  },
+  {
+    "id": "compare-07",
+    "family": "comparison",
+    "question": "Which station ranks first by verified output?",
+    "answers": [
+      "Northbarrow",
+      "Moonridge"
+    ],
+    "worlds": [
+      {
+        "D1": "An obsolete estimate placed Northbarrow at 52 teracycles.",
+        "D2": "The verified output of Northbarrow is 56 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "The verified output of Moonridge is 49 teracycles."
+      },
+      {
+        "D1": "An obsolete estimate placed Northbarrow at 52 teracycles.",
+        "D2": "The verified output of Northbarrow is 56 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "The verified output of Moonridge is 65 teracycles."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D2",
+        "D3",
+        "D4"
+      ],
+      [
+        "D2",
+        "D3",
+        "D4"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "An obsolete estimate placed Northbarrow at 52 teracycles.",
+      "D2": "The verified output of Northbarrow is 56 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "A provisional estimate placed Moonridge at 57 teracycles."
+    },
+    "foil_world": {
+      "D1": "A provisional estimate placed Moonridge at 57 teracycles.",
+      "D2": "The verified output of Northbarrow is 56 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "The verified output of Moonridge is 49 teracycles."
+    }
+  },
+  {
+    "id": "compare-08",
+    "family": "comparison",
+    "question": "Which station ranks first by verified output?",
+    "answers": [
+      "Pinewatch",
+      "Oakstrand"
+    ],
+    "worlds": [
+      {
+        "D1": "An obsolete estimate placed Pinewatch at 63 teracycles.",
+        "D2": "The verified output of Pinewatch is 59 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "The verified output of Oakstrand is 52 teracycles."
+      },
+      {
+        "D1": "An obsolete estimate placed Pinewatch at 63 teracycles.",
+        "D2": "The verified output of Pinewatch is 59 teracycles.",
+        "D3": "The station with the larger verified output ranks first.",
+        "D4": "The verified output of Oakstrand is 68 teracycles."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D2",
+        "D3",
+        "D4"
+      ],
+      [
+        "D2",
+        "D3",
+        "D4"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "An obsolete estimate placed Pinewatch at 63 teracycles.",
+      "D2": "The verified output of Pinewatch is 59 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "A provisional estimate placed Oakstrand at 60 teracycles."
+    },
+    "foil_world": {
+      "D1": "A provisional estimate placed Oakstrand at 60 teracycles.",
+      "D2": "The verified output of Pinewatch is 59 teracycles.",
+      "D3": "The station with the larger verified output ranks first.",
+      "D4": "The verified output of Oakstrand is 52 teracycles."
+    }
+  },
+  {
+    "id": "conditional-01",
+    "family": "conditional",
+    "question": "Which protocol does Policy K-1 currently require at Emberfall?",
+    "answers": [
+      "Kelmite",
+      "Lunex"
+    ],
+    "worlds": [
+      {
+        "D1": "Policy K-1 requires protocol Kelmite when the stability index is above 49; otherwise it requires protocol Lunex.",
+        "D2": "The current stability index at Emberfall is 53.",
+        "D3": "Both Kelmite and Lunex remain available at Emberfall.",
+        "D4": "The current pressure index at Emberfall is 64."
+      },
+      {
+        "D1": "Policy K-1 requires protocol Kelmite when the stability index is above 49; otherwise it requires protocol Lunex.",
+        "D2": "The current stability index at Emberfall is 45.",
+        "D3": "Both Kelmite and Lunex remain available at Emberfall.",
+        "D4": "The current pressure index at Emberfall is 64."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D2"
+      ],
+      [
+        "D1",
+        "D2"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "Policy K-1 requires protocol Kelmite when the stability index is above 49; otherwise it requires protocol Lunex.",
+      "D2": "The current humidity index at Emberfall is 49.",
+      "D3": "Both Kelmite and Lunex remain available at Emberfall.",
+      "D4": "The current pressure index at Emberfall is 64."
+    },
+    "foil_world": {
+      "D1": "Policy K-1 requires protocol Kelmite when the stability index is above 49; otherwise it requires protocol Lunex.",
+      "D2": "The current stability index at Emberfall is 53.",
+      "D3": "Both Kelmite and Lunex remain available at Emberfall.",
+      "D4": "The current humidity index at Emberfall is 49."
+    }
+  },
+  {
+    "id": "conditional-02",
+    "family": "conditional",
+    "question": "Which protocol does Policy K-2 currently require at Glimmerbay?",
+    "answers": [
+      "Mavrin",
+      "Norell"
+    ],
+    "worlds": [
+      {
+        "D1": "Policy K-2 requires protocol Mavrin when the stability index is above 53; otherwise it requires protocol Norell.",
+        "D2": "The current stability index at Glimmerbay is 57.",
+        "D3": "Both Norell and Mavrin remain available at Glimmerbay.",
+        "D4": "The current pressure index at Glimmerbay is 64."
+      },
+      {
+        "D1": "Policy K-2 requires protocol Mavrin when the stability index is above 53; otherwise it requires protocol Norell.",
+        "D2": "The current stability index at Glimmerbay is 49.",
+        "D3": "Both Norell and Mavrin remain available at Glimmerbay.",
+        "D4": "The current pressure index at Glimmerbay is 64."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D2"
+      ],
+      [
+        "D1",
+        "D2"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "Policy K-2 requires protocol Mavrin when the stability index is above 53; otherwise it requires protocol Norell.",
+      "D2": "The current humidity index at Glimmerbay is 53.",
+      "D3": "Both Norell and Mavrin remain available at Glimmerbay.",
+      "D4": "The current pressure index at Glimmerbay is 64."
+    },
+    "foil_world": {
+      "D1": "Policy K-2 requires protocol Mavrin when the stability index is above 53; otherwise it requires protocol Norell.",
+      "D2": "The current stability index at Glimmerbay is 57.",
+      "D3": "Both Norell and Mavrin remain available at Glimmerbay.",
+      "D4": "The current humidity index at Glimmerbay is 53."
+    }
+  },
+  {
+    "id": "conditional-03",
+    "family": "conditional",
+    "question": "Which protocol does Policy K-3 currently require at Ivydell?",
+    "answers": [
+      "Orphite",
+      "Praxen"
+    ],
+    "worlds": [
+      {
+        "D1": "Policy K-3 requires protocol Orphite when the stability index is above 57; otherwise it requires protocol Praxen.",
+        "D2": "The current pressure index at Ivydell is 64.",
+        "D3": "Both Orphite and Praxen remain available at Ivydell.",
+        "D4": "The current stability index at Ivydell is 61."
+      },
+      {
+        "D1": "Policy K-3 requires protocol Orphite when the stability index is above 57; otherwise it requires protocol Praxen.",
+        "D2": "The current pressure index at Ivydell is 64.",
+        "D3": "Both Orphite and Praxen remain available at Ivydell.",
+        "D4": "The current stability index at Ivydell is 53."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D4"
+      ],
+      [
+        "D1",
+        "D4"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "Policy K-3 requires protocol Orphite when the stability index is above 57; otherwise it requires protocol Praxen.",
+      "D2": "The current pressure index at Ivydell is 64.",
+      "D3": "Both Orphite and Praxen remain available at Ivydell.",
+      "D4": "The current humidity index at Ivydell is 57."
+    },
+    "foil_world": {
+      "D1": "Policy K-3 requires protocol Orphite when the stability index is above 57; otherwise it requires protocol Praxen.",
+      "D2": "The current humidity index at Ivydell is 57.",
+      "D3": "Both Orphite and Praxen remain available at Ivydell.",
+      "D4": "The current stability index at Ivydell is 61."
+    }
+  },
+  {
+    "id": "conditional-04",
+    "family": "conditional",
+    "question": "Which protocol does Policy K-4 currently require at Kestrel?",
+    "answers": [
+      "Avenite",
+      "Borelite"
+    ],
+    "worlds": [
+      {
+        "D1": "Policy K-4 requires protocol Avenite when the stability index is above 61; otherwise it requires protocol Borelite.",
+        "D2": "The current pressure index at Kestrel is 64.",
+        "D3": "Both Borelite and Avenite remain available at Kestrel.",
+        "D4": "The current stability index at Kestrel is 65."
+      },
+      {
+        "D1": "Policy K-4 requires protocol Avenite when the stability index is above 61; otherwise it requires protocol Borelite.",
+        "D2": "The current pressure index at Kestrel is 64.",
+        "D3": "Both Borelite and Avenite remain available at Kestrel.",
+        "D4": "The current stability index at Kestrel is 57."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D4"
+      ],
+      [
+        "D1",
+        "D4"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "Policy K-4 requires protocol Avenite when the stability index is above 61; otherwise it requires protocol Borelite.",
+      "D2": "The current pressure index at Kestrel is 64.",
+      "D3": "Both Borelite and Avenite remain available at Kestrel.",
+      "D4": "The current humidity index at Kestrel is 61."
+    },
+    "foil_world": {
+      "D1": "Policy K-4 requires protocol Avenite when the stability index is above 61; otherwise it requires protocol Borelite.",
+      "D2": "The current humidity index at Kestrel is 61.",
+      "D3": "Both Borelite and Avenite remain available at Kestrel.",
+      "D4": "The current stability index at Kestrel is 65."
+    }
+  },
+  {
+    "id": "conditional-05",
+    "family": "conditional",
+    "question": "Which protocol does Policy K-5 currently require at Moonridge?",
+    "answers": [
+      "Dovran",
+      "Ceryx"
+    ],
+    "worlds": [
+      {
+        "D1": "Policy K-5 requires protocol Ceryx when the stability index is above 53; otherwise it requires protocol Dovran.",
+        "D2": "The current stability index at Moonridge is 49.",
+        "D3": "Both Ceryx and Dovran remain available at Moonridge.",
+        "D4": "The current pressure index at Moonridge is 64."
+      },
+      {
+        "D1": "Policy K-5 requires protocol Ceryx when the stability index is above 45; otherwise it requires protocol Dovran.",
+        "D2": "The current stability index at Moonridge is 49.",
+        "D3": "Both Ceryx and Dovran remain available at Moonridge.",
+        "D4": "The current pressure index at Moonridge is 64."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D2"
+      ],
+      [
+        "D1",
+        "D2"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "Policy K-5 requires protocol Ceryx when the stability index is above 53; otherwise it requires protocol Dovran.",
+      "D2": "The current humidity index at Moonridge is 49.",
+      "D3": "Both Ceryx and Dovran remain available at Moonridge.",
+      "D4": "The current pressure index at Moonridge is 64."
+    },
+    "foil_world": {
+      "D1": "Policy K-5 requires protocol Ceryx when the stability index is above 53; otherwise it requires protocol Dovran.",
+      "D2": "The current stability index at Moonridge is 49.",
+      "D3": "Both Ceryx and Dovran remain available at Moonridge.",
+      "D4": "The current humidity index at Moonridge is 49."
+    }
+  },
+  {
+    "id": "conditional-06",
+    "family": "conditional",
+    "question": "Which protocol does Policy K-6 currently require at Oakstrand?",
+    "answers": [
+      "Fasmin",
+      "Elnor"
+    ],
+    "worlds": [
+      {
+        "D1": "Policy K-6 requires protocol Elnor when the stability index is above 57; otherwise it requires protocol Fasmin.",
+        "D2": "The current stability index at Oakstrand is 53.",
+        "D3": "Both Fasmin and Elnor remain available at Oakstrand.",
+        "D4": "The current pressure index at Oakstrand is 64."
+      },
+      {
+        "D1": "Policy K-6 requires protocol Elnor when the stability index is above 49; otherwise it requires protocol Fasmin.",
+        "D2": "The current stability index at Oakstrand is 53.",
+        "D3": "Both Fasmin and Elnor remain available at Oakstrand.",
+        "D4": "The current pressure index at Oakstrand is 64."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D2"
+      ],
+      [
+        "D1",
+        "D2"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "Policy K-6 requires protocol Elnor when the stability index is above 57; otherwise it requires protocol Fasmin.",
+      "D2": "The current humidity index at Oakstrand is 53.",
+      "D3": "Both Fasmin and Elnor remain available at Oakstrand.",
+      "D4": "The current pressure index at Oakstrand is 64."
+    },
+    "foil_world": {
+      "D1": "Policy K-6 requires protocol Elnor when the stability index is above 57; otherwise it requires protocol Fasmin.",
+      "D2": "The current stability index at Oakstrand is 53.",
+      "D3": "Both Fasmin and Elnor remain available at Oakstrand.",
+      "D4": "The current humidity index at Oakstrand is 53."
+    }
+  },
+  {
+    "id": "conditional-07",
+    "family": "conditional",
+    "question": "Which protocol does Policy K-7 currently require at Aldermere?",
+    "answers": [
+      "Hesper",
+      "Galdite"
+    ],
+    "worlds": [
+      {
+        "D1": "Policy K-7 requires protocol Galdite when the stability index is above 61; otherwise it requires protocol Hesper.",
+        "D2": "The current pressure index at Aldermere is 64.",
+        "D3": "Both Galdite and Hesper remain available at Aldermere.",
+        "D4": "The current stability index at Aldermere is 57."
+      },
+      {
+        "D1": "Policy K-7 requires protocol Galdite when the stability index is above 53; otherwise it requires protocol Hesper.",
+        "D2": "The current pressure index at Aldermere is 64.",
+        "D3": "Both Galdite and Hesper remain available at Aldermere.",
+        "D4": "The current stability index at Aldermere is 57."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D4"
+      ],
+      [
+        "D1",
+        "D4"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "Policy K-7 requires protocol Galdite when the stability index is above 61; otherwise it requires protocol Hesper.",
+      "D2": "The current pressure index at Aldermere is 64.",
+      "D3": "Both Galdite and Hesper remain available at Aldermere.",
+      "D4": "The current humidity index at Aldermere is 57."
+    },
+    "foil_world": {
+      "D1": "Policy K-7 requires protocol Galdite when the stability index is above 61; otherwise it requires protocol Hesper.",
+      "D2": "The current humidity index at Aldermere is 57.",
+      "D3": "Both Galdite and Hesper remain available at Aldermere.",
+      "D4": "The current stability index at Aldermere is 57."
+    }
+  },
+  {
+    "id": "conditional-08",
+    "family": "conditional",
+    "question": "Which protocol does Policy K-8 currently require at Cindervale?",
+    "answers": [
+      "Jaspar",
+      "Ilyron"
+    ],
+    "worlds": [
+      {
+        "D1": "Policy K-8 requires protocol Ilyron when the stability index is above 65; otherwise it requires protocol Jaspar.",
+        "D2": "The current pressure index at Cindervale is 64.",
+        "D3": "Both Jaspar and Ilyron remain available at Cindervale.",
+        "D4": "The current stability index at Cindervale is 61."
+      },
+      {
+        "D1": "Policy K-8 requires protocol Ilyron when the stability index is above 57; otherwise it requires protocol Jaspar.",
+        "D2": "The current pressure index at Cindervale is 64.",
+        "D3": "Both Jaspar and Ilyron remain available at Cindervale.",
+        "D4": "The current stability index at Cindervale is 61."
+      }
+    ],
+    "gold_citations": [
+      [
+        "D1",
+        "D4"
+      ],
+      [
+        "D1",
+        "D4"
+      ]
+    ],
+    "ablated_world": {
+      "D1": "Policy K-8 requires protocol Ilyron when the stability index is above 65; otherwise it requires protocol Jaspar.",
+      "D2": "The current pressure index at Cindervale is 64.",
+      "D3": "Both Jaspar and Ilyron remain available at Cindervale.",
+      "D4": "The current humidity index at Cindervale is 61."
+    },
+    "foil_world": {
+      "D1": "Policy K-8 requires protocol Ilyron when the stability index is above 65; otherwise it requires protocol Jaspar.",
+      "D2": "The current humidity index at Cindervale is 61.",
+      "D3": "Both Jaspar and Ilyron remain available at Cindervale.",
+      "D4": "The current stability index at Cindervale is 61."
+    }
+  }
+]

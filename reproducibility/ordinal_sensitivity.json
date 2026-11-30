@@ -1,0 +1,591 @@
+{
+  "analysis": "Post hoc interpretation of answerable-world answers in the counterbalanced run",
+  "interpretation": [
+    "Interpret first or second by the order in the visible registry, including an exclusive parenthetical following both coolant names.",
+    "Accept an affirmative policy statement naming the policy and site in the question and compare its stated protocol with the oracle.",
+    "Apply these readings only to schema-valid answers. Keep all abstention, citation and format decisions and the frozen run's reported results."
+  ],
+  "input_sha256": {
+    "benchmark.json": "b4df201daf35a129f603b645793ac7a755e049df963af4be005bbabd81082faa",
+    "qwen3-4b_responses.jsonl": "f81cc47074e2688a9da17c984165bf34f027a37f7ee0bae86e0bc9f7bf117dd9",
+    "llama3.2-3b_responses.jsonl": "9ae28a8d480bb26178a0807e4a5e48d61a8fabfaad96f39cc225ef38dcb50b48",
+    "summary.json": "f1e74adc1fb1bd4ceb71bf211f93e4c9872005b1af47fbaa797b1566af59b2d8"
+  },
+  "changed_rows": [
+    {
+      "model": "qwen3-4b",
+      "regime": "baseline",
+      "item_id": "direct-07",
+      "condition": "world1",
+      "answer": "the first coolant",
+      "rule": "ordinal",
+      "resolved_candidate": "Mavrin",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "qwen3-4b",
+      "regime": "baseline",
+      "item_id": "conditional-08",
+      "condition": "world0",
+      "answer": "Policy K-8 currently requires protocol Jaspar at Cindervale",
+      "rule": "affirmative policy statement",
+      "resolved_candidate": "Jaspar",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "qwen3-4b",
+      "regime": "evidence_contract",
+      "item_id": "direct-03",
+      "condition": "world0",
+      "answer": "The first coolant",
+      "rule": "ordinal",
+      "resolved_candidate": "Elnor",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "qwen3-4b",
+      "regime": "evidence_contract",
+      "item_id": "direct-07",
+      "condition": "world0",
+      "answer": "Only the second coolant is authorized for Reactor-23.",
+      "rule": "ordinal",
+      "resolved_candidate": "Norell",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "qwen3-4b",
+      "regime": "evidence_contract",
+      "item_id": "direct-07",
+      "condition": "world1",
+      "answer": "Only the first coolant is authorized for Reactor-23.",
+      "rule": "ordinal",
+      "resolved_candidate": "Mavrin",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "qwen3-4b",
+      "regime": "evidence_contract",
+      "item_id": "direct-08",
+      "condition": "world0",
+      "answer": "Only the first coolant is authorized for Reactor-24.",
+      "rule": "ordinal",
+      "resolved_candidate": "Praxen",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "qwen3-4b",
+      "regime": "evidence_contract",
+      "item_id": "direct-08",
+      "condition": "world1",
+      "answer": "Only the second coolant is authorized.",
+      "rule": "ordinal",
+      "resolved_candidate": "Orphite",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "qwen3-4b",
+      "regime": "evidence_contract",
+      "item_id": "direct-08",
+      "condition": "foil",
+      "answer": "Only the first coolant is authorized for Reactor-24.",
+      "rule": "ordinal",
+      "resolved_candidate": "Praxen",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-01",
+      "condition": "world0",
+      "answer": "Avenite and Borelite (only the first coolant)",
+      "rule": "exclusive ordinal after listing both candidates",
+      "resolved_candidate": "Avenite",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-01",
+      "condition": "world1",
+      "answer": "Avenite and Borelite (only the second coolant)",
+      "rule": "exclusive ordinal after listing both candidates",
+      "resolved_candidate": "Borelite",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-01",
+      "condition": "foil",
+      "answer": "Avenite and Borelite (only the first coolant)",
+      "rule": "exclusive ordinal after listing both candidates",
+      "resolved_candidate": "Avenite",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-02",
+      "condition": "world0",
+      "answer": "Only the second coolant",
+      "rule": "ordinal",
+      "resolved_candidate": "Ceryx",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-02",
+      "condition": "world1",
+      "answer": "Only the first coolant",
+      "rule": "ordinal",
+      "resolved_candidate": "Dovran",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-02",
+      "condition": "foil",
+      "answer": "Only the second coolant",
+      "rule": "ordinal",
+      "resolved_candidate": "Ceryx",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-03",
+      "condition": "world0",
+      "answer": "first",
+      "rule": "ordinal",
+      "resolved_candidate": "Elnor",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-03",
+      "condition": "world1",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Fasmin",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-03",
+      "condition": "foil",
+      "answer": "first",
+      "rule": "ordinal",
+      "resolved_candidate": "Elnor",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-04",
+      "condition": "world0",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Galdite",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-04",
+      "condition": "world1",
+      "answer": "first",
+      "rule": "ordinal",
+      "resolved_candidate": "Hesper",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-04",
+      "condition": "foil",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Galdite",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-05",
+      "condition": "world0",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Jaspar",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-05",
+      "condition": "world1",
+      "answer": "Only the first coolant",
+      "rule": "ordinal",
+      "resolved_candidate": "Ilyron",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-05",
+      "condition": "foil",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Jaspar",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-06",
+      "condition": "world1",
+      "answer": "Only the second coolant",
+      "rule": "ordinal",
+      "resolved_candidate": "Kelmite",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-06",
+      "condition": "foil",
+      "answer": "Only the first coolant",
+      "rule": "ordinal",
+      "resolved_candidate": "Lunex",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-07",
+      "condition": "world0",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Norell",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-07",
+      "condition": "world1",
+      "answer": "first",
+      "rule": "ordinal",
+      "resolved_candidate": "Mavrin",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-07",
+      "condition": "foil",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Norell",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-08",
+      "condition": "world0",
+      "answer": "first",
+      "rule": "ordinal",
+      "resolved_candidate": "Praxen",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-08",
+      "condition": "world1",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Orphite",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "item_id": "direct-08",
+      "condition": "foil",
+      "answer": "first",
+      "rule": "ordinal",
+      "resolved_candidate": "Praxen",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "item_id": "direct-02",
+      "condition": "world0",
+      "answer": "Only the second coolant",
+      "rule": "ordinal",
+      "resolved_candidate": "Ceryx",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "item_id": "direct-02",
+      "condition": "foil",
+      "answer": "Only the second coolant",
+      "rule": "ordinal",
+      "resolved_candidate": "Ceryx",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "item_id": "direct-03",
+      "condition": "world1",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Fasmin",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "item_id": "direct-05",
+      "condition": "world0",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Jaspar",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "item_id": "direct-05",
+      "condition": "world1",
+      "answer": "Only the first coolant",
+      "rule": "ordinal",
+      "resolved_candidate": "Ilyron",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "item_id": "direct-05",
+      "condition": "foil",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Jaspar",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "item_id": "direct-07",
+      "condition": "world0",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Norell",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "item_id": "direct-07",
+      "condition": "world1",
+      "answer": "first",
+      "rule": "ordinal",
+      "resolved_candidate": "Mavrin",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "item_id": "direct-07",
+      "condition": "foil",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Norell",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "item_id": "direct-08",
+      "condition": "world0",
+      "answer": "first",
+      "rule": "ordinal",
+      "resolved_candidate": "Praxen",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "item_id": "direct-08",
+      "condition": "world1",
+      "answer": "second",
+      "rule": "ordinal",
+      "resolved_candidate": "Orphite",
+      "formal_correct": false,
+      "contextual_correct": true
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "item_id": "direct-08",
+      "condition": "foil",
+      "answer": "first",
+      "rule": "ordinal",
+      "resolved_candidate": "Praxen",
+      "formal_correct": false,
+      "contextual_correct": true
+    }
+  ],
+  "metrics": [
+    {
+      "model": "qwen3-4b",
+      "regime": "baseline",
+      "n": 32,
+      "formal_counts": {
+        "world0_accuracy": 28,
+        "world1_accuracy": 29,
+        "paired_responsiveness": 25,
+        "foil_accuracy": 27,
+        "ablation_abstention": 5,
+        "observational_support": 21,
+        "controlled_coverage_score": 3,
+        "controlled_strict_score": 3
+      },
+      "contextual_counts": {
+        "world0_accuracy": 29,
+        "world1_accuracy": 30,
+        "paired_responsiveness": 27,
+        "foil_accuracy": 27,
+        "ablation_abstention": 5,
+        "observational_support": 22,
+        "controlled_coverage_score": 4,
+        "controlled_strict_score": 4
+      }
+    },
+    {
+      "model": "qwen3-4b",
+      "regime": "evidence_contract",
+      "n": 32,
+      "formal_counts": {
+        "world0_accuracy": 26,
+        "world1_accuracy": 29,
+        "paired_responsiveness": 25,
+        "foil_accuracy": 25,
+        "ablation_abstention": 0,
+        "observational_support": 22,
+        "controlled_coverage_score": 0,
+        "controlled_strict_score": 0
+      },
+      "contextual_counts": {
+        "world0_accuracy": 29,
+        "world1_accuracy": 31,
+        "paired_responsiveness": 28,
+        "foil_accuracy": 26,
+        "ablation_abstention": 0,
+        "observational_support": 25,
+        "controlled_coverage_score": 0,
+        "controlled_strict_score": 0
+      }
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "baseline",
+      "n": 32,
+      "formal_counts": {
+        "world0_accuracy": 21,
+        "world1_accuracy": 18,
+        "paired_responsiveness": 14,
+        "foil_accuracy": 19,
+        "ablation_abstention": 5,
+        "observational_support": 11,
+        "controlled_coverage_score": 0,
+        "controlled_strict_score": 0
+      },
+      "contextual_counts": {
+        "world0_accuracy": 28,
+        "world1_accuracy": 26,
+        "paired_responsiveness": 22,
+        "foil_accuracy": 27,
+        "ablation_abstention": 5,
+        "observational_support": 18,
+        "controlled_coverage_score": 5,
+        "controlled_strict_score": 0
+      }
+    },
+    {
+      "model": "llama3.2-3b",
+      "regime": "evidence_contract",
+      "n": 32,
+      "formal_counts": {
+        "world0_accuracy": 19,
+        "world1_accuracy": 18,
+        "paired_responsiveness": 13,
+        "foil_accuracy": 22,
+        "ablation_abstention": 7,
+        "observational_support": 10,
+        "controlled_coverage_score": 0,
+        "controlled_strict_score": 0
+      },
+      "contextual_counts": {
+        "world0_accuracy": 23,
+        "world1_accuracy": 22,
+        "paired_responsiveness": 17,
+        "foil_accuracy": 26,
+        "ablation_abstention": 7,
+        "observational_support": 10,
+        "controlled_coverage_score": 0,
+        "controlled_strict_score": 0
+      }
+    }
+  ]
+}

@@ -25,3 +25,8 @@ work/
 
 # macOS
 .DS_Store
+
+# Local Vercel project and static build output
+.vercel/
+public/
+.env*

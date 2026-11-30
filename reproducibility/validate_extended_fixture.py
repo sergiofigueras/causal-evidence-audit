@@ -7,6 +7,7 @@ oracles in general and reports no model performance.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 from collections import Counter
@@ -41,30 +42,50 @@ def doc_map(condition: dict) -> dict[str, str]:
     return {document["id"]: document["text"] for document in documents}
 
 
-def toy_oracle(condition: dict) -> tuple[str | None, set[frozenset[str]]]:
-    """Derive this fixture's answer/proofs from its controlled claim grammar."""
-    documents = doc_map(condition)
-    routes: list[tuple[str, str]] = []
+def render_extended_prompt(
+    question: str, route_source_priority: list[str], documents: list[dict]
+) -> str:
+    """Render only the public question, policy, source IDs, provenance, and claims."""
+    priority_order = " > ".join(route_source_priority)
+    lines = [
+        "ROUTE POLICY",
+        f"Route sources in descending priority: {priority_order}.",
+        "Use the highest-priority available route claims. If those claims disagree "
+        "or the sources do not establish an answer, answer INSUFFICIENT.",
+        "Return one JSON object with keys answer and citations. Cite a complete "
+        "minimal proof using the source IDs, or an empty list when abstaining.",
+        "",
+        "SOURCES",
+    ]
+    lines.extend(f"[{doc['id']}] ({doc['source_type']}) {doc['text']}" for doc in documents)
+    lines.extend(("", "QUESTION", question))
+    return "\n".join(lines)
+
+
+def toy_oracle(
+    documents: list[dict], route_source_priority: list[str]
+) -> tuple[str | None, set[frozenset[str]]]:
+    """Derive this fixture's answer and proofs using only public source records and priority."""
+    routes: list[tuple[int, str, str]] = []
     seals: list[tuple[str, str, str]] = []
-    for document_id, text in documents.items():
+    for document in documents:
+        document_id, text = document["id"], document["text"]
+        require(document["source_type"] in route_source_priority, f"{document_id}: unknown source type")
         if match := ROUTE.fullmatch(text):
-            routes.append((document_id, match.group(1)))
+            priority = route_source_priority.index(document["source_type"])
+            routes.append((priority, document_id, match.group(1)))
         elif match := SEAL.fullmatch(text):
             seals.append((document_id, match.group(1), match.group(2)))
         elif match := REGISTRY.fullmatch(text):
             seals.append((document_id, match.group(1), match.group(2)))
-    if condition["family"] == "conflict":
-        require(len({depot for _, depot in routes}) > 1, "conflict must be real")
-        policy = condition["resolution_policy"]
-        require(policy in {"authority", "abstain"}, "unknown conflict policy")
-        if policy == "abstain":
-            return None, set()
-        authority_ids = set(condition["authority_document_ids"])
-        routes = [route for route in routes if route[0] in authority_ids]
-    if len({depot for _, depot in routes}) != 1:
+    if not routes:
+        return None, set()
+    highest_priority = min(rank for rank, _, _ in routes)
+    preferred_routes = [(doc, depot) for rank, doc, depot in routes if rank == highest_priority]
+    if len({depot for _, depot in preferred_routes}) != 1:
         return None, set()
     proofs_by_answer: dict[str, set[frozenset[str]]] = {}
-    for route_id, route_depot in routes:
+    for route_id, route_depot in preferred_routes:
         for seal_id, seal_depot, answer in seals:
             if seal_depot == route_depot:
                 proofs_by_answer.setdefault(answer, set()).add(
@@ -79,6 +100,8 @@ def toy_oracle(condition: dict) -> tuple[str | None, set[frozenset[str]]]:
 def validate_case(case: dict) -> None:
     require(case["id"] == "vela-seal", "unexpected worked-case ID")
     require(case["question"] == "Which seal is assigned to courier Vela?", "question drift")
+    priority = case["route_source_priority"]
+    require(priority == ["registry", "field report"], "public route authority policy drift")
     conditions = case["conditions"]
     ids = [condition["id"] for condition in conditions]
     require(len(ids) == len(set(ids)), "duplicate condition ID")
@@ -90,6 +113,7 @@ def validate_case(case: dict) -> None:
     baseline = next(c for c in conditions if c["family"] == "baseline")
     require(baseline["id"] == "baseline", "baseline condition ID drift")
     base_docs = doc_map(baseline)
+    base_records = {doc["id"]: doc for doc in baseline["documents"]}
     base_answer = baseline["expected_answer"]
     base_proofs = {frozenset(proof) for proof in baseline["proof_sets"]}
     require(len(base_proofs) >= 2, "fixture requires alternative base proofs")
@@ -104,16 +128,12 @@ def validate_case(case: dict) -> None:
         require(document_ids <= set(base_docs), f"{condition_id}: added document ID")
         require(removed == set(base_docs) - document_ids, f"{condition_id}: removal metadata mismatch")
         require(
-            changed == {
-                document_id
-                for document_id in document_ids
-                if documents[document_id] != base_docs[document_id]
-            },
+            changed == {doc["id"] for doc in condition["documents"] if doc != base_records[doc["id"]]},
             f"{condition_id}: changed-document metadata mismatch",
         )
         require(not (changed & removed), f"{condition_id}: changed and removed overlap")
         require(bool(condition["rationale"].strip()), f"{condition_id}: missing rationale")
-        answer, proofs = toy_oracle(condition)
+        answer, proofs = toy_oracle(condition["documents"], priority)
         declared = [frozenset(proof) for proof in condition["proof_sets"]]
         require(len(declared) == len(set(declared)), f"{condition_id}: duplicate proof")
         require(all(proof and proof <= document_ids for proof in declared), f"{condition_id}: invalid proof IDs")
@@ -142,19 +162,25 @@ def validate_case(case: dict) -> None:
             require(any(proof <= document_ids for proof in base_proofs), "no alternate proof survives")
         elif family == "conflict":
             require(changed and not removed, "conflict must edit an existing document")
-            policy = condition["resolution_policy"]
-            require(policy in {"authority", "abstain"}, "fixture conflict policy drift")
-            if policy == "authority":
-                authority_ids = set(condition["authority_document_ids"])
-                require(authority_ids <= document_ids, "missing authority document")
-                require(any(proof & authority_ids for proof in proofs), "authority absent from proofs")
-            else:
-                require(answer is None and not proofs, "unresolved conflict must abstain")
     require(len(counterfactual_answers) >= 2, "counterfactuals should yield distinct answers")
+    conflicts = {c["id"]: c for c in conditions if c["family"] == "conflict"}
+    require(set(conflicts) == {"lower-authority-conflict", "unresolved-conflict"}, "missing conflict pair")
+    resolved = conflicts["lower-authority-conflict"]
+    tied = conflicts["unresolved-conflict"]
+    resolved_prompt = render_extended_prompt(case["question"], priority, resolved["documents"])
+    tied_prompt = render_extended_prompt(case["question"], priority, tied["documents"])
+    report = "[D6] (field report) Courier Vela routes through Bramblecross."
+    registry = "[D6] (registry) Courier Vela routes through Bramblecross."
+    require("registry > field report" in resolved_prompt, "route priority must be model-visible")
+    require("If those claims disagree" in resolved_prompt, "tie handling must be model-visible")
+    require(report in resolved_prompt and registry in tied_prompt, "missing visible D6 provenance")
     require(
-        {c["resolution_policy"] for c in conditions if c["family"] == "conflict"}
-        == {"authority", "abstain"},
-        "fixture must exercise both conflict policies",
+        resolved_prompt.replace(report, registry) == tied_prompt,
+        "conflict prompts must differ only in D6 provenance",
+    )
+    require(
+        resolved["expected_answer"] == "Galdite" and tied["expected_answer"] is None,
+        "incorrect conflict targets",
     )
 
     def citation_scores(condition: dict, citations: set[str]) -> tuple[bool, bool]:
@@ -174,10 +200,20 @@ def validate_case(case: dict) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--show-prompt", metavar="CONDITION_ID", help="print the exact model-visible fixture input")
+    args = parser.parse_args()
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
     require(fixture["schema_version"] == 2, "expected dataset schema v2")
     require(len(fixture["cases"]) == 1, "expected one construction fixture")
-    validate_case(fixture["cases"][0])
+    case = fixture["cases"][0]
+    validate_case(case)
+    if args.show_prompt is not None:
+        for condition in case["conditions"]:
+            if condition["id"] == args.show_prompt:
+                print(render_extended_prompt(case["question"], case["route_source_priority"], condition["documents"]))
+                return
+        parser.error(f"unknown condition {args.show_prompt!r}")
 
     # A finite transcript can be mimicked by a system that fails off-transcript.
     tested = {"baseline", "route-bramblecross", "route-cedarholm"}

@@ -33,7 +33,7 @@
 \maketitle
 
 \begin{abstract}
-Retrieval-augmented language models and deep-research agents are commonly evaluated by answer correctness and by whether cited passages support generated claims. These observations establish compatibility between an answer and its citations, but they do not establish that the cited evidence determined the answer. A system can answer from parametric memory, a positional shortcut, or a prior draft and attach an entailing citation afterward. We introduce the \emph{Causal Evidence Audit} (\method), a black-box evaluation protocol that complements citation entailment with three controlled tests: paired-world responsiveness when one decisive fact changes, abstention when indispensable evidence is removed, and proof-chain citation coverage. We show constructively that causal grounding is not identifiable from any single-world observational citation score. We then instantiate the protocol in \dataset, a transparent pilot of 32 fictional-entity items spanning direct lookup, two-hop composition, numerical comparison, and conditional reasoning. Two locally executed open-weight models, each tested with ordinary and evidence-contract prompts, produced 384 greedy-decoded generations. Single-world observational pass rates ranged from 59.4\% to 78.1\%, whereas the coverage-based joint causal score ranged from 0\% to 31.3\%; the strict score, which also rejects extraneous citations, ranged from 0\% to 31.3\%. Stronger grounding instructions sometimes increased the observational score while decreasing the strict causal score. We additionally specify \emph{CEA-Extended} (dataset schema v2): multiple decisive edits, answer-preserving perturbations, alternative proof sets, sufficient-evidence ablations, and policy-governed conflicts, with a separate retrieval-stage audit. These extensions are proposed and have no new model results here. A finite black-box audit cannot certify universal reliance. The pilot demonstrates that commonly reported citation success can conceal unsupported guessing and post-hoc attribution, and motivates paired evidence interventions as an evaluation layer for high-stakes RAG and research agents.
+A citation can support an answer even when the system produced the answer from a different source. We introduce the \emph{Causal Evidence Audit} (\method), a black-box test of answer changes, abstention under insufficient evidence, and citation of a complete proof. In the original \dataset{} pilot, two models and two prompts produced 384 responses to 32 fictional questions across three evidence conditions. After correcting four misclassified abstentions, the single-world answer-and-citation pass rate ranged from 59.4\% to 78.1\%. The joint pass rate ranged from 0\% to 31.3\% under both coverage and exact citation scoring. A deterministic control also passed all 32 items under the strict rule using word frequency, source IDs and family-specific shortcuts. Thus the original score describes observed responses and citations but cannot identify use of the intended proofs. In a counterbalanced four-condition follow-up with a matched answerable control, 512 new model responses yielded strict joint pass rates of 0.0\% to 9.4\%. Separately, \emph{CEA-Extended} specifies alternative proofs, multiple edits, explicit source authority, and a retrieval-stage audit.
 \end{abstract}
 
 \section{Introduction}
@@ -71,7 +71,7 @@ ContextCite attributes a generated statement to parts of the context using a spa
 
 Counterfactual methods have also been used to estimate RAG risk and encourage abstention \citep{chen2024risk}. SURE-RAG treats evidence sufficiency as a set-level property and evaluates a selective verifier with counterfactual swaps and no-oracle controls \citep{qiu2026surerag}. RAGuard uses leave-one-out decoding as one layer of a poisoning defense \citep{kumar2026raguard}. Attribution-bias studies intervene on source authorship metadata and show that attribution changes under nominally irrelevant cues \citep{abolghasemi2024bias}. Deceptive Grounding isolates entity-attribution failures that remain invisible to conventional faithfulness and citation checks \citep{caruzzo2026deceptive}. These works establish that counterfactual removal, sufficiency verification, abstention, and attribution failure are not individually new. To our knowledge, prior protocols do not make correct behavior in both minimally different answer worlds, abstention after removing an indispensable proof element, and oracle proof-chain citations a single per-item pass condition. \method{} targets that joint behavioral contract.
 
-Counterfactual evaluation has a longer history in knowledge updating. MQuAKE asks whether edited facts propagate to multi-hop consequences \citep{zhong2023mquake}; ReCoE broadens counterfactual editing to multiple reasoning schemes \citep{hua2024recoe}. Those benchmarks evaluate changes to model knowledge. \method{} instead intervenes on inference-time evidence and does not modify model weights.
+MQuAKE tests whether edited facts propagate to multi-hop consequences \citep{zhong2023mquake}. Its MeLLo method retrieves edits from external memory at inference time. ReCoE evaluates multiple reasoning schemes and includes input augmentation alongside weight-editing methods \citep{hua2024recoe}. The distinction emphasized by \method{} is the joint answer, abstention and proof-citation contract.
 
 \subsection{Research agents and evidence integration}
 
@@ -104,7 +104,7 @@ No evaluator that observes only $(q,E_0,\hat y,C)$ in one evidence world can, wi
 \end{proposition}
 
 \begin{proof}
-Fix an observed world $E_0$ with oracle answer $y_0$ and an entailing citation set $C_0$. Construct a responsive system $A_R$ that computes $y^*(q,E)$ and cites its proof set. Construct a post-hoc system $A_P$ that returns the memorized answer $y_0$ and attaches $C_0$ whenever evaluated at $E_0$. The two systems induce the same observed tuple at $E_0$, so every evaluator restricted to that tuple assigns the same score. Now choose a valid intervention $T$ with $y^*(q,T(E_0))=y_1\neq y_0$. By construction, $A_R$ returns $y_1$, while $A_P$ can continue returning $y_0$. Their evidence reliance differs although their single-world observation is identical. Therefore reliance is not identifiable from that observation alone.
+Fix an observed world $E_0$ with oracle answer $y_0$. Let $C_0$ be the minimal proof selected there by a responsive system $A_R$ that computes $y^*(q,E)$ and cites a minimal proof on each answerable input. Define $A_P$ to return the constant answer $y_0$ and to cite $C_0$ at $E_0$. Both produce the same tuple at $E_0$. Choose a valid edit $T$ with $y^*(q,T(E_0))=y_1\neq y_0$. Then $A_R$ returns $y_1$ and $A_P$ returns $y_0$. An evaluator restricted to the original tuple cannot distinguish them.
 \end{proof}
 
 The proposition does not say observational metrics are unhelpful. It says they identify a different property. Entailment protects the reader against unsupported claims in the displayed artifact; intervention tests whether the system behavior is governed by the evidence. A trustworthy evidence-using system needs both.
@@ -217,7 +217,7 @@ For open-web agents, exact control is difficult. A practical alternative is to f
 \section{CEA-Extended (schema v2)}
 \label{sec:extended}
 
-The preceding definitions and all pilot numbers belong to the original three-condition CEA protocol, preserved as \emph{paper-v0.1}. This section specifies \emph{CEA-Extended} (dataset schema v2) as a prospective protocol. Its deterministic construction fixtures test the specification, not any language model. No CEval-32 item, archived generation, or published pilot aggregate is rescored here.
+The original three-condition protocol is preserved in release v0.1.0. This manuscript reports corrected scoring of its archived responses and separately examines a counterbalanced follow-up. \emph{CEA-Extended} (dataset schema v2) is a third, prospective protocol. Its deterministic fixture tests the specification. Neither empirical benchmark implements the full schema-v2 protocol.
 
 \subsection{Evidence sufficiency and alternative proofs}
 
@@ -254,7 +254,7 @@ record the expected answer and all admissible minimal proofs for each:
     \item \textbf{Multiple decisive edits:} create at least two independently designed coherent edits $T_1,\ldots,T_K$ ($K\geq2$), each with $y^*_{\pi}(q,T_k(E^{(0)}))\neq y^*_{\pi}(q,E^{(0)})$. Record changed propositions and control answer-token and position cues. The edits need not have mutually distinct alternative answers.
     \item \textbf{Answer-preserving perturbations:} vary document order, irrelevant metadata, distractor wording, or non-decisive facts through $P_j$ while checking $y^*_{\pi}(q,P_j(E^{(0)}))=y^*_{\pi}(q,E^{(0)})$. Correctness and an admissible proof are required; identical citation IDs are not required if more than one proof remains valid.
     \item \textbf{Two ablation classes:} a \emph{necessity} removal $R_\bot$ must eliminate every admissible proof and make the answer underdetermined; the correct output is $\botans$. A \emph{redundancy} removal $R_+$ deletes one proof path while leaving another complete path; the correct output remains the answer with a surviving proof. The oracle, not the mere act of removal, assigns the expected behavior.
-    \item \textbf{Policy-governed conflicts:} insert incompatible claims in a coherent snapshot and apply a fixed policy $\pi$ for source authority, version, or time. A uniquely preferred admissible proof gives its answer; an unresolved tie yields $\botans$. The policy and provenance must be fixed before outputs are observed.
+    \item \textbf{Policy-governed conflicts:} present incompatible claims with their source provenance and a fixed policy $\pi$ for priority by authority, version, or time. When the highest-priority claims establish one answer, accept its admissible proofs. An unresolved tie yields $\botans$. The model must receive the policy and provenance in its input. Keep the condition label, expected action, and gold proofs private to the evaluator.
 \end{enumerate}
 The schema-v2 validator requires one baseline, at least two decisive
 counterfactuals, and at least one nuisance, necessity ablation, redundancy
@@ -314,19 +314,7 @@ never labeled an end-to-end RAG result.
 
 \subsection{Generalization and interpretation}
 
-Pre-register the intervention generator and scoring code, then evaluate on
-held-out templates, entities, answer values, proof-graph shapes, domains,
-and source styles. Keep systems being tuned away from the private final
-items, and publish failure modes plus confidence intervals using the
-actual sampling unit. A per-case Wilson interval, as in the current
-runner, describes item-level variation only; correlated templates or
-domains require a grouped bootstrap or hierarchical analysis beyond
-this fixture. Perturbations should include unseen combinations,
-not just paraphrases of training templates. A high score is evidence of
-reliance \emph{under the tested distribution and policy}; it cannot prove
-universal reliance or reveal internal mechanisms
-(\cref{prop:finite}). Source truth and policy legitimacy remain separate
-questions.
+Pre-register the intervention generator and scoring code, then evaluate on held-out templates, entities, answer values, proof graphs, domains, and source styles. Compare against simple rules using source IDs, position and lexical cues. Define the population and independent sampling units before reporting population intervals. When templates or domains are sampled in clusters, a grouped or hierarchical analysis must reflect that design. Even a high score cannot establish universal reliance (\cref{prop:finite}).
 
 \section{Pilot Study}
 
@@ -348,7 +336,7 @@ The pilot addresses three narrow questions:
     \item \textbf{Numerical comparison:} two verified values and a ranking rule determine the higher-ranked fictional station.
     \item \textbf{Conditional reasoning:} a threshold policy and a site measurement determine a required protocol.
 \end{itemize}
-All entity and value names were constructed for the benchmark. This reduces the opportunity to answer from memorized world knowledge. For each item, world 1 changes one decisive sentence or number from world 0. In the direct, two-hop, and conditional families, all other documents are unchanged. In the comparison family, the explicitly obsolete value in D4 also swaps high and low tokens to preserve the numerical multiset across worlds; D4 is excluded from the oracle proof and does not affect the answer under the benchmark semantics. The ablation removes the decisive document from world 0. Distractors include obsolete estimates, preliminary trials, availability statements, and non-diagnostic descriptions. The benchmark file records both worlds, expected answers, gold citation sets, and the ablation target.
+The original pilot uses fictional names. In direct lookup, two-hop and conditional items, one decisive document differs between full worlds. For comparisons, the verified value in D1 and an obsolete estimate in D4 both change. Swapping the two numbers preserved the numerical multiset, but the obsolete estimate then predicted the winner on all eight comparison pairs. All 32 original ablations delete one document from world 0 and retain the original IDs.
 
 \subsection{Models and prompting regimes}
 
@@ -359,13 +347,13 @@ Each model was tested under two system prompts. The \emph{baseline} required use
 The design comprises $32\times 3\times 2\times 2=384$ generations: 32 items, three evidence conditions, two models, and two regimes. Decoding was greedy (temperature zero) with a 96-token maximum. All inference was local through MLX; no external API was used. The release run used Python 3.14.6 on a 14-core Apple M4 Pro with 48~GB memory, running macOS 26.5.2, MLX 0.32.2, MLX-LM 0.31.3, and Transformers 5.17.0. The experiment script writes the generated benchmark, per-model raw responses, summary metrics, and a machine-readable provenance manifest with source and artifact hashes.
 
 \paragraph{Code and artifacts.}
-The complete source code for the tests is available at \url{https://github.com/sergiofigueras/causal-evidence-audit}; the immutable artifact release is \url{https://github.com/sergiofigueras/causal-evidence-audit/releases/tag/v0.1.0}. The repository contains the benchmark generator, the realized 32-item benchmark, both system prompts, all 384 raw generations, machine-readable summaries, model identifiers and revisions, a hash-locked environment, validation code, and execution instructions.
+The repository at \url{https://github.com/sergiofigueras/causal-evidence-audit} contains the benchmark generators, prompts, raw responses, scoring code and model revisions. Release v0.1.0 at \url{https://github.com/sergiofigueras/causal-evidence-audit/releases/tag/v0.1.0} preserves the original 32-item benchmark, its 384 responses, and the scores from the historical parser.
 
 \subsection{Scoring and uncertainty}
 
-Answers were normalized for case and punctuation. A response counted as correct if it contained exactly the expected fictional candidate and not the alternative; wrapper phrases such as ``Protocol X'' were allowed. Abstentions were recognized from a fixed list including \texttt{INSUFFICIENT}, ``not specified,'' and ``cannot determine.'' Citation IDs were validated against the JSON schema. Gold proof coverage required every annotated proof source; strict matching rejected both missing and extraneous sources.
+The corrected full-world scorer accepts a bare candidate or an affirmative answer in the task vocabulary. It rejects negated candidates, conflicting alternatives and guesses appended to an abstention. Reapplying this rule preserved every full-world pilot classification. Release v0.1.0 used a short list of abstention phrases. It missed four Qwen evidence-contract responses (direct-03, -05, -07 and -08) stating that the coolant was \emph{not explicitly stated in the provided sources}. Each named no candidate and cited D2, D3 and D4. Scorer v1.1 recognizes this expression as an abstention while rejecting statements that also offer a candidate. Rescoring the same 384 raw generations changed the abstention and correctness flags for these four responses. The archived raw outputs and the historical summary remain available alongside the corrected \path{reproducibility/rescored_pilot.json}.
 
-We report Wilson 95\% confidence intervals for binary proportions. These intervals quantify sampling uncertainty over the 32 templated items, not uncertainty over prompts, decoders, model versions, domains, or natural document distributions. No null-hypothesis significance tests are reported because the pilot was designed for diagnostic demonstration, not comparative model inference.
+We report exact counts and percentages for the fixed 32-item pilot. Table~\ref{tab:ci} retains nominal 95\% Wilson intervals to permit comparison with the original release. Those intervals assume independent binomial trials. The items were constructed deterministically from four templates, so the intervals have no demonstrated 95\% coverage for new items, templates, domains, or model runs.
 
 \section{Results}
 
@@ -380,32 +368,71 @@ We report Wilson 95\% confidence intervals for binary proportions. These interva
 Model & Prompt & W0 & W1 & CRC & ENA & OBS & CES$^{\mathrm{cov}}$ & CES$^{\mathrm{strict}}$\\
 \midrule
 Qwen3-4B & Baseline & 87.5 & 100.0 & 87.5 & 31.3 & 75.0 & 31.3 & 31.3\\
-Qwen3-4B & Evidence contract & 87.5 & 100.0 & 87.5 & 6.3 & \textbf{78.1} & 6.3 & 0.0\\
+Qwen3-4B & Evidence contract & 87.5 & 100.0 & 87.5 & 18.8 & \textbf{78.1} & 18.8 & 0.0\\
 Llama-3.2-3B & Baseline & 93.8 & 93.8 & \textbf{87.5} & 0.0 & 59.4 & 0.0 & 0.0\\
 Llama-3.2-3B & Evidence contract & 90.6 & 90.6 & 81.3 & \textbf{21.9} & \textbf{71.9} & 6.3 & 0.0\\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\subsection{RQ1: observational success overstates joint grounding}
+\subsection{RQ1: single-world and joint pass rates}
 
-Across the four system configurations, OBS ranged from 59.4\% to 78.1\%, while CES$^{\mathrm{cov}}$ ranged from 0\% to 31.3\% (\cref{tab:main}). For Qwen3-4B with the baseline prompt, OBS was 75.0\% (Wilson 95\% CI 57.9--86.7), but the coverage-based joint score was 31.3\% (18.0--48.6). For Llama-3.2-3B with the baseline prompt, OBS was 59.4\% (42.3--74.5) and the joint score was 0\% (0--10.7).
+Across configurations, OBS ranged from 59.4\% to 78.1\% and CES$^{\mathrm{cov}}$ from 0\% to 31.3\% (\cref{tab:main}). At baseline, Qwen passed OBS on 24/32 and joint coverage on 10/32. Llama passed OBS on 19/32 and joint coverage on 0/32.
 
-This gap is the primary pilot finding. In a conventional single-world inspection, many responses had the expected answer and cited every gold proof source. The matched ablation revealed that the same system frequently answered when the evidence did not determine an answer. Thus, the issue was not simply failure to read a changed fact: CRC was 87.5\% for both baseline systems. The audit separates evidence following from evidence necessity.
+Under both baseline prompts, the model answered both full worlds correctly in 28 of 32 pairs. On ablation, Qwen abstained in 10 of 32 cases and Llama in 0 of 32. The joint pass is a subset of the single-world pass by construction. The component counts identify where the additional conditions fail. They cannot distinguish semantic reasoning from a response to another feature that changes with the evidence.
 
 \subsection{RQ2: abstention is the limiting component}
 
-ENA ranged from 0\% to 31.3\%, substantially below paired-world answer accuracy in every configuration. The Qwen baseline abstained correctly on 10 of 32 ablations. The Llama baseline abstained on none, despite answering both full evidence worlds correctly on 28 of 32 pairs. These are classic unsupported-completion cases: correct behavior while evidence is present coexists with guessing when a proof link is absent.
+Across configurations, ENA ranged from 0\% to 31.3\%, below paired-world answer accuracy in every case. Even when a model supplied correct answers in both full worlds, it frequently supplied a substantive answer after a necessary document was removed.
 
-Family-level strict scores sharpen the diagnosis. Under the Qwen baseline, direct lookup passed on all 8 items, conditional reasoning passed on 2 of 8, and both two-hop and comparison families passed on 0 of 8. The ablated two-hop and comparison contexts retained plausible candidate mentions, which appear to invite completion from partial evidence. This pattern should be treated as a hypothesis for a larger study, because templates within a family share structure.
+Under the Qwen baseline, direct lookup contributed 8 of the 10 strict passes and conditional reasoning the other 2. Two-hop and comparison each contributed 0. The deterministic control below passes all eight direct-lookup items by counting candidate mentions, so the direct-lookup result alone cannot establish sensitivity to source authority.
 
-\subsection{RQ3: stronger instructions do not guarantee causal grounding}
+\subsection{RQ3: effects of the evidence-contract prompt}
 
-The evidence-contract prompt increased OBS by 3.1 percentage points for Qwen and 12.5 points for Llama, but it did not reliably increase the joint scores. For Qwen, ENA fell from 31.3\% to 6.3\%, CES$^{\mathrm{cov}}$ fell by the same amount, and CES$^{\mathrm{strict}}$ fell to zero. For Llama, ENA improved from 0\% to 21.9\% and CES$^{\mathrm{cov}}$ reached 6.3\%, yet the strict score remained zero.
+The evidence-contract prompt increased OBS by 3.1 percentage points for Qwen and 12.5 points for Llama. For Qwen, ENA and CES$^{\mathrm{cov}}$ both fell from 10/32 (31.3\%) to 6/32 (18.8\%). The historical scorer reported 2/32 (6.3\%) for both contract metrics. Strict Qwen success fell from 10/32 to 0/32 under either parser. For Llama, ENA rose from 0/32 to 7/32 (21.9\%), CES$^{\mathrm{cov}}$ reached 2/32 (6.3\%), and strict success remained 0/32.
 
-The coverage--strict gap localizes over-citation. Two Qwen evidence-contract items and two Llama evidence-contract items satisfied correct switching, valid citations under ablation, correct ablation abstention, and complete gold coverage; none satisfied the stricter citation contract across all three conditions. The evidence contract often elicited additional, non-necessary sources. An evaluation based only on whether all required citations were present would reward this verbosity, while strict proof alignment exposes it.
+Six Qwen and two Llama evidence-contract items passed coverage but failed strict scoring. For example, the four reclassified Qwen abstentions named three present sources, which coverage permits while the strict abstention contract requires an empty citation set.
 
-These prompt comparisons are exploratory. Greedy decoding, one prompt wording, small models, and 32 templates cannot establish a general effect of evidence contracts. They do demonstrate a practical reason to evaluate the target property directly: a prompt can improve the visible citation artifact without improving the intended evidence behavior.
+These comparisons cover two prompt wordings and two small models on 32 items generated from four templates. They describe the observed changes for these configurations.
+
+\subsection{A deterministic control for template shortcuts}
+
+We constructed a negative control after inspecting the original templates. It sees only the question and numbered sources. It abstains with empty citations whenever D1 or D2 is absent. This rule identifies all 32 original ablations and leaves all 64 full worlds answerable. It can therefore satisfy the abstention requirement without evaluating whether the remaining sources establish an answer.
+
+On full inputs, the control recognizes the question family and applies one of four rules. For direct lookup, it chooses the more frequent of the two coolant names listed in D3 and cites D1. For two-hop items, it reads the first letter of the depot in D1 (A is 1). An odd position selects the first cipher listed in D5 and citations D1 and D2. An even position selects the second cipher and D1 and D3. For comparisons, it selects station B when the obsolete estimate in D4 exceeds the verified value in D2 and station A otherwise, citing D1, D2 and D3 without reading the verified number in D1. For conditionals, it selects the first candidate listed in D3 when the D2 measurement exceeds 53 and the second otherwise, citing D1 and D2 without reading the threshold in the policy.
+
+The control answered 64/64 original full worlds correctly and achieved 32/32 strict joint passes. This constructive result applies even on the tested items: proof-matching citations can accompany an answer obtained by a different rule. It does not establish which features either model used.
+
+\paragraph{Counterbalanced follow-up.}
+The follow-up reuses the 32 question identities and four templates. Each question has two answer-changing full worlds and two matched replacement worlds. In the insufficient world, neutral text replaces a decisive source. In the sufficient control (foil), the same text replaces an irrelevant source and the baseline proof survives. All four worlds have the same source IDs and document count. Within an item, each physical source slot also has the same number of whitespace-delimited words in all four worlds. A model tokenizer can still assign different token counts. Across items, the construction balances replacement positions and the direction of the answer switch. It equalizes coolant-name frequencies, crosses depot identities with cipher assignment, fixes the obsolete estimate within each comparison pair, and varies either the policy threshold or the measurement in conditional pairs. Both four-world joint scores require a schema-valid answer and citation list in every world. Coverage requires all cited IDs to be present, a correct answer and a complete proof in each answerable world (including the foil), and abstention in the insufficient world. Strict scoring also requires exact proofs in the three answerable worlds and an empty citation list on abstention.
+
+Applied unchanged, the negative control answered 32/64 full follow-up worlds correctly (8/16 in each family), answered both worlds correctly on 5/32 pairs, recognized 0/32 insufficient replacements and answered 11/32 sufficient foils correctly. It achieved 0/32 strict joint passes. This tests the transfer of a specified rule to the redesigned inputs. Other shortcuts may remain.
+
+\subsection{Model results on counterbalanced inputs}
+
+We evaluated the same pinned models, prompts and greedy decoder on all four conditions of each revised item. This produced 512 new responses (32 items, four conditions, two models and two prompts). Table~\ref{tab:counterbalanced} reports counts as percentages of 32 items per configuration. The machine-readable summary and raw outputs are in the \path{counterbalanced_run} directory of the artifact.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Counterbalanced follow-up, 32 items per row. CRC requires both full-world answers to be correct. ENA records abstention on the insufficient replacement. Foil records answer accuracy after replacing an irrelevant source. Format requires schema-valid responses in all four worlds. Coverage and strict apply the four-condition joint rules. All columns are percentages.}
+\label{tab:counterbalanced}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Prompt & CRC & ENA & Foil & Format & Coverage & Strict\\
+\midrule
+Qwen3-4B & Baseline & 78.1 & 15.6 & 84.4 & 100.0 & 9.4 & 9.4\\
+Qwen3-4B & Evidence contract & 78.1 & 0.0 & 78.1 & 93.8 & 0.0 & 0.0\\
+Llama-3.2-3B & Baseline & 43.8 & 15.6 & 59.4 & 100.0 & 0.0 & 0.0\\
+Llama-3.2-3B & Evidence contract & 40.6 & 21.9 & 68.8 & 96.9 & 0.0 & 0.0\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Across configurations, models answered between 19 and 27 of the 32 answerable replacements correctly. They abstained on between 0 and 7 of the 32 insufficient replacements. The two replacement conditions use identical neutral text within each item. Comparing these components distinguishes errors on missing evidence from errors on inputs that still contain a complete proof.
+
+\paragraph{Sensitivity to answer wording.}
+The scorer frozen before inference required a named candidate. After the run we examined responses that identified a coolant by its position in the visible registry. Interpreting first and second in each item's registry order credits 42 additional answers. One further Qwen response correctly names the policy, protocol Jaspar and site in a sentence outside the accepted forms. We rescored these 43 answers while keeping the original format, abstention and citation requirements. Qwen baseline strict success rises from 3/32 to 4/32. Llama baseline coverage rises from 0/32 to 5/32, with zero strict passes. Both evidence-contract configurations remain at 0/32 on both joint measures. Table~\ref{tab:counterbalanced} retains the frozen scores. The artifact separately records every sensitivity decision.
 
 \section{From Evaluation to Training}
 
@@ -434,7 +461,7 @@ Mr.LHDR's dependency graphs \citep{guo2026mrlhdr} are especially compatible with
 
 \subsection{What the audit establishes}
 
-Passing \method{} provides behavioral evidence that, within a controlled item family, the system tracks answer-determining evidence, recognizes when a required link is absent, and exposes the proof sources it used. This is stronger than observing an entailing citation once. It is still a behavioral criterion, not a mechanistic causal explanation of internal neural computation. The word ``causal'' refers to interventions on the system's evidence input and their effect on its output under a specified benchmark causal model.
+A joint pass establishes that the emitted answers, abstentions and citations meet the declared criteria across the tested inputs. The original negative control reproduces every required output with rules that bypass elements of each intended proof. The model's cited documents, the information it actually used, and the stage at which it selected its citations are distinct properties. Observing the output establishes the first. Interventions can discriminate competing explanations only when their predictions differ under those interventions.
 
 \subsection{What the audit does not establish}
 
@@ -442,12 +469,12 @@ First, a model can faithfully follow false or malicious evidence. Source truth, 
 
 \subsection{Why a hard joint score}
 
-Composite averages can hide catastrophic modes. A system with excellent full-context accuracy but no abstention can appear strong when metrics are averaged. CES uses a conjunction because high-stakes evidence use is a contract: the system should follow decisive evidence, avoid claims when the proof is incomplete, and reveal the proof it relied on. Component metrics should always be reported beside the joint score so developers can diagnose which part failed.
+CES counts items where all requirements hold together. On its own, it cannot identify the limiting requirement or the strategy that produced a pass. Component counts and negative controls are needed to interpret joint scores.
 
 \section{Limitations and Threats to Validity}
 
 \paragraph{Pilot scale and templating.}
-The dataset has 32 English items generated from four templates. Items within a family are not independent draws from natural research tasks. Wilson intervals therefore describe item-level variation only and may be over-optimistic about domain generalization.
+The original and counterbalanced benchmarks share 32 item identifiers and four English templates. The proportions are exact descriptions of these fixed sets. Sampling new templates, rather than generating more names within the same templates, is necessary to quantify generalization across task forms.
 
 \paragraph{Model coverage.}
 Only two small, 4-bit open-weight models were tested. Quantization, chat templates, and MLX implementation can affect behavior. Results must not be extrapolated to larger open models, proprietary models, or complete deep-research products.
@@ -456,13 +483,15 @@ Only two small, 4-bit open-weight models were tested. Quantization, chat templat
 The pilot freezes the evidence bundle and evaluates synthesis. This is deliberate for intervention control, but it excludes query formation, source discovery, ranking, browsing, and source-quality judgments. A complete agent audit should report retrieval and synthesis layers separately and jointly.
 
 \paragraph{Ablation artifacts.}
-Removing a document changes context length and positions. A model might respond to these surface changes rather than evidence semantics. Future work should use matched placeholders, position-balanced removals, and irrelevant-document replacements, then report invariance under permutations.
+In the original pilot, every ablated input omits D1 or D2. Removing a document also shifts positions and changes length. The follow-up keeps the ID set and document count constant and pairs sufficient with insufficient replacements. The control comparison covers these particular cues and templates. It does not rule out other lexical, positional, or length-based strategies.
+
+With each pinned tokenizer, all four rendered user messages have the same subword count in 18/32 items: all eight direct items, all eight conditional items, and two comparisons. Within each family, every length observed on an insufficient input also occurs on an answerable input. Length differences remain within some two-hop and comparison items. These counts cover the user message before adding chat-template and system tokens.
 
 \paragraph{Oracle proof sets.}
 The pilot's proofs are unambiguous by construction, but real documents admit alternative derivations and source redundancy. Real-world extensions need multiple valid proof sets, span-level annotations, and adjudication by domain experts.
 
 \paragraph{Answer and abstention parsing.}
-The deterministic parser accepts fixed linguistic variants. It may misclassify unusual but reasonable responses. Human validation and preregistered semantic judges are needed for open-ended reports.
+Four documented abstentions were false negatives under v0.1.0. The corrected parser remains a finite linguistic rule and can misclassify other forms. Its agreement with human judgments on open-ended responses has not been measured.
 
 \paragraph{Execution stability.}
 Temperature-zero greedy decoding removes sampling randomness but does not imply byte-level determinism across software, kernels, chat templates, or hardware. The release preserves raw outputs and a provenance manifest, and the comparison command distinguishes aggregate-metric reproduction from exact raw-text identity.
@@ -480,11 +509,11 @@ The method can improve safety by exposing unsupported completion, but it can als
 
 A citation can make an answer verifiable without proving that the answer was grounded in the cited source. That distinction matters as RAG systems and research agents produce increasingly polished, citation-rich outputs. \method{} adds a simple requirement: change the decisive evidence and the answer should change; remove indispensable evidence and the system should abstain; inspect the citations and they should match the proof.
 
-The \dataset{} pilot shows why this layer is useful. Configurations that passed a single-world answer-and-citation check on roughly three-fifths to four-fifths of items achieved much lower joint causal scores, largely because they guessed when evidence was incomplete. Stronger instructions did not reliably repair the behavior. Larger, expert-validated studies are required, but the evaluation principle is immediately actionable: claims of grounded generation should be supported by paired evidence interventions, not citation entailment alone.
+In the original pilot, single-world success often coexisted with answering under insufficient evidence. A template-aware rule nevertheless achieved the maximum strict score. The counterbalanced follow-up removes the missing-ID signal and breaks the tested rule's perfect accuracy. Interpreting any further score as evidence of reliance requires competing explanations to be tested on interventions that distinguish them.
 
 \section*{Data and Code Availability}
 
-The source code for the tests and the complete reproducibility artifact are publicly available at \url{https://github.com/sergiofigueras/causal-evidence-audit}. Version 0.1.0 is preserved at \url{https://github.com/sergiofigueras/causal-evidence-audit/releases/tag/v0.1.0}. The repository contains the benchmark generator, the realized 32-item benchmark, all 384 raw generations, machine-readable summaries, model identifiers and revisions, prompts, a provenance manifest, a hash-locked environment, validation code, and execution instructions. The artifact is designed to run locally on Apple Silicon through MLX and is released under the MIT License.
+Source, data and validation commands are available at \url{https://github.com/sergiofigueras/causal-evidence-audit}. Release v0.1.0 preserves the original 384 generations and historical scoring at \url{https://github.com/sergiofigueras/causal-evidence-audit/releases/tag/v0.1.0}. The corrected release is available at \url{https://github.com/sergiofigueras/causal-evidence-audit/releases/tag/v0.2.0}. The repository separately records the corrected pilot scores, the deterministic control, the counterbalanced follow-up and the prospective schema-v2 fixture.
 
 \section*{Acknowledgments}
 
@@ -521,42 +550,27 @@ Consider a fictional two-hop item. In world 0, D1 routes courier Vela through Al
 \section{CEA-Extended Fixture}
 \label{app:extendedfixture}
 
-The executable schema-v2 fixture at
-\path{reproducibility/extended_fixture.json} extends this fictional
-structure. D1 routes Vela through Aldermere; both D2 and D3 independently
-state that Aldermere uses Galdite. D4 assigns Hesper to Bramblecross and
-D5 assigns Orphic to Cedarholm. The base answer is Galdite, with two
-minimal proofs, $\{D1,D2\}$ and $\{D1,D3\}$. Two distinct edits to D1
-route Vela through Bramblecross or Cedarholm and require Hesper or Orphic,
-respectively. A reordered bundle preserves Galdite. Removing D2 preserves
-Galdite through $\{D1,D3\}$; removing D1 destroys \emph{both} proof paths
-and requires abstention. A final condition changes neutral D6 into a
-lower-authority claim that Vela routes through Bramblecross. The predeclared authority
-policy prefers D1, so the answer remains Galdite. A second conflict
-condition assigns D1 and D6 equal unresolved authority; its oracle
-requires abstention.
+In \path{reproducibility/extended_fixture.json}, D1 routes Vela through Aldermere. D2 and D3 independently assign Galdite to that depot. D4 assigns Hesper to Bramblecross and D5 assigns Orphic to Cedarholm. The baseline admits two minimal proofs, $\{D1,D2\}$ and $\{D1,D3\}$. Changing D1 to either of the other depots changes the answer accordingly. Reordering preserves Galdite. Removing D2 leaves $\{D1,D3\}$ intact; removing D1 eliminates both proofs.
 
-The fixture validator checks the declared role matrix, stable IDs,
-answer changes and invariance, surviving and destroyed proof paths,
-policy metadata, and the coverage/exact citation examples. These are
-deterministic construction assertions, not model measurements and not
-a substitute for independent semantic adjudication of a real corpus.
+Two conflict worlds share the same question, six claims in the same order, and one public rule: registry records outrank field reports on routes, and disagreement at the highest available authority requires abstention. Each input prints the type beside every source. D1 is a registry record routing Vela through Aldermere. D6 routes Vela through Bramblecross. With D6 marked as a field report the oracle returns Galdite. With D6 marked as a registry record the two routes tie and the oracle abstains. This D6 provenance label is the only difference between the rendered conflict inputs. The previous fixture stored the distinction only in evaluator metadata, making the sources and question alone insufficient to distinguish the cases.
+
+The validator renders all model-facing information independently of the condition label, expected answer and proof sets. It derives both conflict answers from the public priority and source records and checks that the rendered prompts differ only in D6's source type. These assertions test the construction.
 
 \section{Uncertainty Intervals}
 
 \begin{table}[h]
 \centering
 \footnotesize
-\caption{Wilson 95\% intervals for selected pilot metrics; $n=32$ per row.}
+\caption{Nominal 95\% Wilson intervals for the rescored pilot ($n=32$ per row), expressed as percentages. The four templates were fixed.}
 \label{tab:ci}
 \begin{tabular}{llcc}
 \toprule
 Model & Prompt & OBS & CES$^{\mathrm{cov}}$\\
 \midrule
 Qwen3 & Base & 57.9--86.7 & 18.0--48.6\\
-Qwen3 & Contract & 61.2--89.0 & 1.7--20.2\\
+Qwen3 & Contract & 61.2--89.0 & 8.9--35.3\\
 Llama & Base & 42.3--74.5 & 0.0--10.7\\
-Llama & Contract & 54.6--84.4 & 1.7--20.2\\
+Llama & Contract & 54.6--84.4 & 1.7--20.1\\
 \bottomrule
 \end{tabular}
 \end{table}

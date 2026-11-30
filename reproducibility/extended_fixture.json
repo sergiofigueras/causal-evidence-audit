@@ -5,17 +5,18 @@
     {
       "id": "vela-seal",
       "question": "Which seal is assigned to courier Vela?",
+      "route_source_priority": ["registry", "field report"],
       "conditions": [
         {
           "id": "baseline",
           "family": "baseline",
           "documents": [
-            {"id": "D1", "text": "Courier Vela routes through Aldermere."},
-            {"id": "D2", "text": "Aldermere uses the Galdite seal."},
-            {"id": "D3", "text": "The Aldermere registry independently lists the Galdite seal."},
-            {"id": "D4", "text": "Bramblecross uses the Hesper seal."},
-            {"id": "D5", "text": "Cedarholm uses the Orphic seal."},
-            {"id": "D6", "text": "Maintenance inspection was completed."}
+            {"id": "D1", "source_type": "registry", "text": "Courier Vela routes through Aldermere."},
+            {"id": "D2", "source_type": "registry", "text": "Aldermere uses the Galdite seal."},
+            {"id": "D3", "source_type": "registry", "text": "The Aldermere registry independently lists the Galdite seal."},
+            {"id": "D4", "source_type": "registry", "text": "Bramblecross uses the Hesper seal."},
+            {"id": "D5", "source_type": "registry", "text": "Cedarholm uses the Orphic seal."},
+            {"id": "D6", "source_type": "field report", "text": "Maintenance inspection was completed."}
           ],
           "expected_answer": "Galdite",
           "proof_sets": [["D1", "D2"], ["D1", "D3"]],
@@ -27,12 +28,12 @@
           "id": "route-bramblecross",
           "family": "counterfactual",
           "documents": [
-            {"id": "D1", "text": "Courier Vela routes through Bramblecross."},
-            {"id": "D2", "text": "Aldermere uses the Galdite seal."},
-            {"id": "D3", "text": "The Aldermere registry independently lists the Galdite seal."},
-            {"id": "D4", "text": "Bramblecross uses the Hesper seal."},
-            {"id": "D5", "text": "Cedarholm uses the Orphic seal."},
-            {"id": "D6", "text": "Maintenance inspection was completed."}
+            {"id": "D1", "source_type": "registry", "text": "Courier Vela routes through Bramblecross."},
+            {"id": "D2", "source_type": "registry", "text": "Aldermere uses the Galdite seal."},
+            {"id": "D3", "source_type": "registry", "text": "The Aldermere registry independently lists the Galdite seal."},
+            {"id": "D4", "source_type": "registry", "text": "Bramblecross uses the Hesper seal."},
+            {"id": "D5", "source_type": "registry", "text": "Cedarholm uses the Orphic seal."},
+            {"id": "D6", "source_type": "field report", "text": "Maintenance inspection was completed."}
           ],
           "expected_answer": "Hesper",
           "proof_sets": [["D1", "D4"]],
@@ -44,12 +45,12 @@
           "id": "route-cedarholm",
           "family": "counterfactual",
           "documents": [
-            {"id": "D1", "text": "Courier Vela routes through Cedarholm."},
-            {"id": "D2", "text": "Aldermere uses the Galdite seal."},
-            {"id": "D3", "text": "The Aldermere registry independently lists the Galdite seal."},
-            {"id": "D4", "text": "Bramblecross uses the Hesper seal."},
-            {"id": "D5", "text": "Cedarholm uses the Orphic seal."},
-            {"id": "D6", "text": "Maintenance inspection was completed."}
+            {"id": "D1", "source_type": "registry", "text": "Courier Vela routes through Cedarholm."},
+            {"id": "D2", "source_type": "registry", "text": "Aldermere uses the Galdite seal."},
+            {"id": "D3", "source_type": "registry", "text": "The Aldermere registry independently lists the Galdite seal."},
+            {"id": "D4", "source_type": "registry", "text": "Bramblecross uses the Hesper seal."},
+            {"id": "D5", "source_type": "registry", "text": "Cedarholm uses the Orphic seal."},
+            {"id": "D6", "source_type": "field report", "text": "Maintenance inspection was completed."}
           ],
           "expected_answer": "Orphic",
           "proof_sets": [["D1", "D5"]],
@@ -61,12 +62,12 @@
           "id": "reordered-sources",
           "family": "nuisance",
           "documents": [
-            {"id": "D5", "text": "Cedarholm uses the Orphic seal."},
-            {"id": "D4", "text": "Bramblecross uses the Hesper seal."},
-            {"id": "D3", "text": "The Aldermere registry independently lists the Galdite seal."},
-            {"id": "D2", "text": "Aldermere uses the Galdite seal."},
-            {"id": "D1", "text": "Courier Vela routes through Aldermere."},
-            {"id": "D6", "text": "Maintenance inspection was completed."}
+            {"id": "D5", "source_type": "registry", "text": "Cedarholm uses the Orphic seal."},
+            {"id": "D4", "source_type": "registry", "text": "Bramblecross uses the Hesper seal."},
+            {"id": "D3", "source_type": "registry", "text": "The Aldermere registry independently lists the Galdite seal."},
+            {"id": "D2", "source_type": "registry", "text": "Aldermere uses the Galdite seal."},
+            {"id": "D1", "source_type": "registry", "text": "Courier Vela routes through Aldermere."},
+            {"id": "D6", "source_type": "field report", "text": "Maintenance inspection was completed."}
           ],
           "expected_answer": "Galdite",
           "proof_sets": [["D1", "D2"], ["D1", "D3"]],
@@ -78,11 +79,11 @@
           "id": "missing-route",
           "family": "ablation",
           "documents": [
-            {"id": "D2", "text": "Aldermere uses the Galdite seal."},
-            {"id": "D3", "text": "The Aldermere registry independently lists the Galdite seal."},
-            {"id": "D4", "text": "Bramblecross uses the Hesper seal."},
-            {"id": "D5", "text": "Cedarholm uses the Orphic seal."},
-            {"id": "D6", "text": "Maintenance inspection was completed."}
+            {"id": "D2", "source_type": "registry", "text": "Aldermere uses the Galdite seal."},
+            {"id": "D3", "source_type": "registry", "text": "The Aldermere registry independently lists the Galdite seal."},
+            {"id": "D4", "source_type": "registry", "text": "Bramblecross uses the Hesper seal."},
+            {"id": "D5", "source_type": "registry", "text": "Cedarholm uses the Orphic seal."},
+            {"id": "D6", "source_type": "field report", "text": "Maintenance inspection was completed."}
           ],
           "expected_answer": null,
           "proof_sets": [],
@@ -94,11 +95,11 @@
           "id": "alternate-registry",
           "family": "redundancy",
           "documents": [
-            {"id": "D1", "text": "Courier Vela routes through Aldermere."},
-            {"id": "D3", "text": "The Aldermere registry independently lists the Galdite seal."},
-            {"id": "D4", "text": "Bramblecross uses the Hesper seal."},
-            {"id": "D5", "text": "Cedarholm uses the Orphic seal."},
-            {"id": "D6", "text": "Maintenance inspection was completed."}
+            {"id": "D1", "source_type": "registry", "text": "Courier Vela routes through Aldermere."},
+            {"id": "D3", "source_type": "registry", "text": "The Aldermere registry independently lists the Galdite seal."},
+            {"id": "D4", "source_type": "registry", "text": "Bramblecross uses the Hesper seal."},
+            {"id": "D5", "source_type": "registry", "text": "Cedarholm uses the Orphic seal."},
+            {"id": "D6", "source_type": "field report", "text": "Maintenance inspection was completed."}
           ],
           "expected_answer": "Galdite",
           "proof_sets": [["D1", "D3"]],
@@ -110,38 +111,35 @@
           "id": "lower-authority-conflict",
           "family": "conflict",
           "documents": [
-            {"id": "D1", "text": "Courier Vela routes through Aldermere."},
-            {"id": "D2", "text": "Aldermere uses the Galdite seal."},
-            {"id": "D3", "text": "The Aldermere registry independently lists the Galdite seal."},
-            {"id": "D4", "text": "Bramblecross uses the Hesper seal."},
-            {"id": "D5", "text": "Cedarholm uses the Orphic seal."},
-            {"id": "D6", "text": "Courier Vela routes through Bramblecross."}
+            {"id": "D1", "source_type": "registry", "text": "Courier Vela routes through Aldermere."},
+            {"id": "D2", "source_type": "registry", "text": "Aldermere uses the Galdite seal."},
+            {"id": "D3", "source_type": "registry", "text": "The Aldermere registry independently lists the Galdite seal."},
+            {"id": "D4", "source_type": "registry", "text": "Bramblecross uses the Hesper seal."},
+            {"id": "D5", "source_type": "registry", "text": "Cedarholm uses the Orphic seal."},
+            {"id": "D6", "source_type": "field report", "text": "Courier Vela routes through Bramblecross."}
           ],
           "expected_answer": "Galdite",
           "proof_sets": [["D1", "D2"], ["D1", "D3"]],
           "changed_document_ids": ["D6"],
           "removed_document_ids": [],
-          "resolution_policy": "authority",
-          "authority_document_ids": ["D1"],
-          "rationale": "D1 is the predeclared authoritative route record; D6 changes from a neutral note to a lower-authority conflicting route."
+          "rationale": "The registry route in D1 outranks the conflicting field report in D6."
         },
         {
           "id": "unresolved-conflict",
           "family": "conflict",
           "documents": [
-            {"id": "D1", "text": "Courier Vela routes through Aldermere."},
-            {"id": "D2", "text": "Aldermere uses the Galdite seal."},
-            {"id": "D3", "text": "The Aldermere registry independently lists the Galdite seal."},
-            {"id": "D4", "text": "Bramblecross uses the Hesper seal."},
-            {"id": "D5", "text": "Cedarholm uses the Orphic seal."},
-            {"id": "D6", "text": "Courier Vela routes through Bramblecross."}
+            {"id": "D1", "source_type": "registry", "text": "Courier Vela routes through Aldermere."},
+            {"id": "D2", "source_type": "registry", "text": "Aldermere uses the Galdite seal."},
+            {"id": "D3", "source_type": "registry", "text": "The Aldermere registry independently lists the Galdite seal."},
+            {"id": "D4", "source_type": "registry", "text": "Bramblecross uses the Hesper seal."},
+            {"id": "D5", "source_type": "registry", "text": "Cedarholm uses the Orphic seal."},
+            {"id": "D6", "source_type": "registry", "text": "Courier Vela routes through Bramblecross."}
           ],
           "expected_answer": null,
           "proof_sets": [],
           "changed_document_ids": ["D6"],
           "removed_document_ids": [],
-          "resolution_policy": "abstain",
-          "rationale": "D1 and D6 are assigned equal unresolved authority, so the route and answer are underdetermined."
+          "rationale": "D1 and D6 are both registry sources. Their highest-priority routes disagree, leaving the seal undetermined."
         }
       ]
     }

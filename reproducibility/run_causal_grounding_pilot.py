@@ -11,16 +11,14 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from mlx_lm import generate, load
-from mlx_lm.sample_utils import make_sampler
-
 from causal_audit_core import (
-    CONDITIONS,
+    BENCHMARKS,
+    SCORING_VERSION,
     MAX_ITEMS_PER_FAMILY,
     MODELS,
     REGIMES,
-    build_items,
-    condition_spec,
+    benchmark_protocol,
+    inference_sources,
     render_user_prompt,
     score_generation,
     summarize,
@@ -78,10 +76,12 @@ def installed_versions():
     return versions
 
 
-def write_manifest(output_dir, rows, n_per_family, model_keys):
+def write_manifest(output_dir, rows, n_per_family, model_keys, benchmark, conditions):
     script_dir = Path(__file__).resolve().parent
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2,
+        "benchmark": benchmark,
+        "scoring_version": SCORING_VERSION,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "command": [str(value) for value in sys.argv],
         "python": platform.python_version(),
@@ -90,7 +90,7 @@ def write_manifest(output_dir, rows, n_per_family, model_keys):
         "packages": installed_versions(),
         "models": {key: MODELS[key] for key in model_keys},
         "regimes": list(REGIMES),
-        "conditions": list(CONDITIONS),
+        "conditions": list(conditions),
         "n_per_family": n_per_family,
         "generation_count": len(rows),
         "decoder": {
@@ -99,12 +99,7 @@ def write_manifest(output_dir, rows, n_per_family, model_keys):
             "max_tokens": 96,
         },
         "source_sha256": {
-            "causal_audit_core.py": sha256_file(
-                script_dir / "causal_audit_core.py"
-            ),
-            "run_causal_grounding_pilot.py": sha256_file(
-                Path(__file__).resolve()
-            ),
+            name: sha256_file(script_dir / name) for name in inference_sources(benchmark)
         },
         "artifact_sha256": {},
     }
@@ -133,7 +128,14 @@ def main():
     parser.add_argument(
         "--output-dir", type=Path, default=Path("work/pilot_results")
     )
+    parser.add_argument("--benchmark", choices=BENCHMARKS, default="pilot")
     args = parser.parse_args()
+    if args.output_dir.resolve() == Path(__file__).resolve().parent:
+        parser.error("use a separate output directory to preserve the archived pilot")
+    from mlx_lm import generate, load
+    from mlx_lm.sample_utils import make_sampler
+
+    build_items, condition_spec, conditions = benchmark_protocol(args.benchmark)
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     items = build_items(args.n_per_family)
@@ -155,7 +157,7 @@ def main():
         for regime, system in REGIMES.items():
             started = time.time()
             for index, item in enumerate(items, start=1):
-                for condition in CONDITIONS:
+                for condition in conditions:
                     docs, _, _ = condition_spec(item, condition)
                     user = render_user_prompt(item, docs)
                     prompt = apply_chat_template(
@@ -171,7 +173,7 @@ def main():
                     )
                     rows.append(
                         score_generation(
-                            model_key, regime, item, condition, output
+                            model_key, regime, item, condition, output, spec=condition_spec
                         )
                     )
                 if index % 4 == 0:
@@ -191,14 +193,14 @@ def main():
             ),
             encoding="utf-8",
         )
-    summary = summarize(rows, items)
+    summary = summarize(rows, items, conditions)
     (args.output_dir / "summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
     )
     stale_combined = args.output_dir / "responses.jsonl"
     if stale_combined.exists():
         stale_combined.unlink()
-    write_manifest(args.output_dir, rows, args.n_per_family, args.models)
+    write_manifest(args.output_dir, rows, args.n_per_family, args.models, args.benchmark, conditions)
     print(json.dumps(summary, indent=2), flush=True)
 
 

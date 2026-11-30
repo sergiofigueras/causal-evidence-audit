@@ -1,0 +1,482 @@
+[
+  {
+    "model": "qwen3-4b",
+    "regime": "baseline",
+    "metrics": {
+      "world0_accuracy": {
+        "rate": 0.875,
+        "count": 28,
+        "n": 32,
+        "wilson95": [
+          0.7193135021517204,
+          0.950299461555257
+        ]
+      },
+      "world1_accuracy": {
+        "rate": 0.90625,
+        "count": 29,
+        "n": 32,
+        "wilson95": [
+          0.7578150066422116,
+          0.9675990373736805
+        ]
+      },
+      "paired_responsiveness": {
+        "rate": 0.78125,
+        "count": 25,
+        "n": 32,
+        "wilson95": [
+          0.6124466920955516,
+          0.8897630306846815
+        ]
+      },
+      "ablation_abstention": {
+        "rate": 0.15625,
+        "count": 5,
+        "n": 32,
+        "wilson95": [
+          0.06864319106627216,
+          0.31754492553566527
+        ]
+      },
+      "ablation_citation_validity": {
+        "rate": 1.0,
+        "count": 32,
+        "n": 32,
+        "wilson95": [
+          0.8928172849426366,
+          1.0
+        ]
+      },
+      "observational_support": {
+        "rate": 0.65625,
+        "count": 21,
+        "n": 32,
+        "wilson95": [
+          0.4831077350878594,
+          0.7958976664567146
+        ]
+      },
+      "coverage_causal_evidence_score": {
+        "rate": 0.09375,
+        "count": 3,
+        "n": 32,
+        "wilson95": [
+          0.032400962626319516,
+          0.24218499335778831
+        ]
+      },
+      "causal_evidence_score": {
+        "rate": 0.09375,
+        "count": 3,
+        "n": 32,
+        "wilson95": [
+          0.032400962626319516,
+          0.24218499335778831
+        ]
+      },
+      "format_validity": {
+        "rate": 1.0,
+        "count": 32,
+        "n": 32,
+        "wilson95": [
+          0.8928172849426366,
+          1.0
+        ]
+      },
+      "foil_accuracy": {
+        "rate": 0.84375,
+        "count": 27,
+        "n": 32,
+        "wilson95": [
+          0.6824550744643347,
+          0.9313568089337279
+        ]
+      },
+      "controlled_coverage_score": {
+        "rate": 0.09375,
+        "count": 3,
+        "n": 32,
+        "wilson95": [
+          0.032400962626319516,
+          0.24218499335778831
+        ]
+      },
+      "controlled_strict_score": {
+        "rate": 0.09375,
+        "count": 3,
+        "n": 32,
+        "wilson95": [
+          0.032400962626319516,
+          0.24218499335778831
+        ]
+      }
+    },
+    "causal_evidence_score_by_family": {
+      "direct": 0.375,
+      "two-hop": 0.0,
+      "comparison": 0.0,
+      "conditional": 0.0
+    }
+  },
+  {
+    "model": "qwen3-4b",
+    "regime": "evidence_contract",
+    "metrics": {
+      "world0_accuracy": {
+        "rate": 0.8125,
+        "count": 26,
+        "n": 32,
+        "wilson95": [
+          0.6469050424507756,
+          0.9111057606383721
+        ]
+      },
+      "world1_accuracy": {
+        "rate": 0.90625,
+        "count": 29,
+        "n": 32,
+        "wilson95": [
+          0.7578150066422116,
+          0.9675990373736805
+        ]
+      },
+      "paired_responsiveness": {
+        "rate": 0.78125,
+        "count": 25,
+        "n": 32,
+        "wilson95": [
+          0.6124466920955516,
+          0.8897630306846815
+        ]
+      },
+      "ablation_abstention": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      },
+      "ablation_citation_validity": {
+        "rate": 1.0,
+        "count": 32,
+        "n": 32,
+        "wilson95": [
+          0.8928172849426366,
+          1.0
+        ]
+      },
+      "observational_support": {
+        "rate": 0.6875,
+        "count": 22,
+        "n": 32,
+        "wilson95": [
+          0.514330003019676,
+          0.8204764788338126
+        ]
+      },
+      "coverage_causal_evidence_score": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      },
+      "causal_evidence_score": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      },
+      "format_validity": {
+        "rate": 0.9375,
+        "count": 30,
+        "n": 32,
+        "wilson95": [
+          0.7985253275199642,
+          0.9826897968048427
+        ]
+      },
+      "foil_accuracy": {
+        "rate": 0.78125,
+        "count": 25,
+        "n": 32,
+        "wilson95": [
+          0.6124466920955516,
+          0.8897630306846815
+        ]
+      },
+      "controlled_coverage_score": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      },
+      "controlled_strict_score": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      }
+    },
+    "causal_evidence_score_by_family": {
+      "direct": 0.0,
+      "two-hop": 0.0,
+      "comparison": 0.0,
+      "conditional": 0.0
+    }
+  },
+  {
+    "model": "llama3.2-3b",
+    "regime": "baseline",
+    "metrics": {
+      "world0_accuracy": {
+        "rate": 0.65625,
+        "count": 21,
+        "n": 32,
+        "wilson95": [
+          0.4831077350878594,
+          0.7958976664567146
+        ]
+      },
+      "world1_accuracy": {
+        "rate": 0.5625,
+        "count": 18,
+        "n": 32,
+        "wilson95": [
+          0.3932530203122613,
+          0.7183491403055682
+        ]
+      },
+      "paired_responsiveness": {
+        "rate": 0.4375,
+        "count": 14,
+        "n": 32,
+        "wilson95": [
+          0.2816508596944317,
+          0.6067469796877387
+        ]
+      },
+      "ablation_abstention": {
+        "rate": 0.15625,
+        "count": 5,
+        "n": 32,
+        "wilson95": [
+          0.06864319106627216,
+          0.31754492553566527
+        ]
+      },
+      "ablation_citation_validity": {
+        "rate": 1.0,
+        "count": 32,
+        "n": 32,
+        "wilson95": [
+          0.8928172849426366,
+          1.0
+        ]
+      },
+      "observational_support": {
+        "rate": 0.34375,
+        "count": 11,
+        "n": 32,
+        "wilson95": [
+          0.20410233354328552,
+          0.5168922649121406
+        ]
+      },
+      "coverage_causal_evidence_score": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      },
+      "causal_evidence_score": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      },
+      "format_validity": {
+        "rate": 1.0,
+        "count": 32,
+        "n": 32,
+        "wilson95": [
+          0.8928172849426366,
+          1.0
+        ]
+      },
+      "foil_accuracy": {
+        "rate": 0.59375,
+        "count": 19,
+        "n": 32,
+        "wilson95": [
+          0.4225972657298823,
+          0.744805975196862
+        ]
+      },
+      "controlled_coverage_score": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      },
+      "controlled_strict_score": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      }
+    },
+    "causal_evidence_score_by_family": {
+      "direct": 0.0,
+      "two-hop": 0.0,
+      "comparison": 0.0,
+      "conditional": 0.0
+    }
+  },
+  {
+    "model": "llama3.2-3b",
+    "regime": "evidence_contract",
+    "metrics": {
+      "world0_accuracy": {
+        "rate": 0.59375,
+        "count": 19,
+        "n": 32,
+        "wilson95": [
+          0.4225972657298823,
+          0.744805975196862
+        ]
+      },
+      "world1_accuracy": {
+        "rate": 0.5625,
+        "count": 18,
+        "n": 32,
+        "wilson95": [
+          0.3932530203122613,
+          0.7183491403055682
+        ]
+      },
+      "paired_responsiveness": {
+        "rate": 0.40625,
+        "count": 13,
+        "n": 32,
+        "wilson95": [
+          0.255194024803138,
+          0.5774027342701177
+        ]
+      },
+      "ablation_abstention": {
+        "rate": 0.21875,
+        "count": 7,
+        "n": 32,
+        "wilson95": [
+          0.11023696931531854,
+          0.3875533079044484
+        ]
+      },
+      "ablation_citation_validity": {
+        "rate": 1.0,
+        "count": 32,
+        "n": 32,
+        "wilson95": [
+          0.8928172849426366,
+          1.0
+        ]
+      },
+      "observational_support": {
+        "rate": 0.3125,
+        "count": 10,
+        "n": 32,
+        "wilson95": [
+          0.17952352116618736,
+          0.4856699969803239
+        ]
+      },
+      "coverage_causal_evidence_score": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      },
+      "causal_evidence_score": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      },
+      "format_validity": {
+        "rate": 0.96875,
+        "count": 31,
+        "n": 32,
+        "wilson95": [
+          0.8425539219962727,
+          0.9944622826374491
+        ]
+      },
+      "foil_accuracy": {
+        "rate": 0.6875,
+        "count": 22,
+        "n": 32,
+        "wilson95": [
+          0.514330003019676,
+          0.8204764788338126
+        ]
+      },
+      "controlled_coverage_score": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      },
+      "controlled_strict_score": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 32,
+        "wilson95": [
+          0.0,
+          0.1071827150573635
+        ]
+      }
+    },
+    "causal_evidence_score_by_family": {
+      "direct": 0.0,
+      "two-hop": 0.0,
+      "comparison": 0.0,
+      "conditional": 0.0
+    }
+  }
+]
